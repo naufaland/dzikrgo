@@ -12,6 +12,8 @@ import { Bookmark, Search, X } from "lucide-react";
 import type { SearchablePrayer } from "@/lib/prayers";
 import { CATEGORY_META, type PrayerCategory } from "@/types/prayer";
 import { useBookmarks } from "@/hooks/useBookmarks";
+import { EmptyState } from "@/components/ui";
+import { RADII } from "@/theme/tokens";
 import { ReaderControls } from "./ReaderControls";
 import { PrayerCard } from "./PrayerCard";
 
@@ -80,7 +82,7 @@ export function PrayerSearchClient({
     <Stack spacing={2.5}>
       <Paper
         variant="outlined"
-        sx={{ p: { xs: 2, sm: 2.5 }, borderRadius: 5, borderColor: "divider" }}
+        sx={{ p: { xs: 2, sm: 2.5 }, borderRadius: RADII.xl, borderColor: "divider" }}
       >
         <Stack spacing={2}>
           <TextField
@@ -176,26 +178,18 @@ export function PrayerSearchClient({
       </Typography>
 
       {filtered.length === 0 ? (
-        <Paper
-          variant="outlined"
-          sx={{
-            p: 5,
-            borderRadius: 5,
-            borderStyle: "dashed",
-            textAlign: "center",
-          }}
-        >
-          <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
-            {filter === "bookmarks"
+        <EmptyState
+          title={
+            filter === "bookmarks"
               ? "Belum ada doa yang disimpan ke bookmark."
-              : `Doa untuk "${query}" belum ditemukan.`}
-          </Typography>
-          <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 0.5 }}>
-            {filter === "bookmarks"
+              : `Doa untuk "${query}" belum ditemukan.`
+          }
+          description={
+            filter === "bookmarks"
               ? "Tekan ikon bookmark pada kartu doa mana saja untuk menyimpannya di perangkat ini."
-              : "Coba kata kunci lain seperti hujan, sedih, makan, atau rajab."}
-          </Typography>
-        </Paper>
+              : "Coba kata kunci lain seperti hujan, sedih, makan, atau rajab."
+          }
+        />
       ) : (
         <Stack spacing={2}>
           {filtered.map((prayer) => (

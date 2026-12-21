@@ -9,7 +9,6 @@ export interface UserPreferences {
   arabicSize: ArabicFontSize;
   showTransliteration: boolean;
   showTranslation: boolean;
-  hijriOffset: -1 | 0 | 1;
 }
 
 const STORAGE_KEY = "dzikrgo:preferences:v1";
@@ -18,12 +17,8 @@ const DEFAULT_PREFERENCES: UserPreferences = {
   arabicSize: "md",
   showTransliteration: true,
   showTranslation: true,
-  hijriOffset: 0,
 };
 
-// Dipertahankan sebagai pass-through agar impor lama tetap kompatibel.
-// Setiap komponen membaca localStorage via useSyncExternalStore langsung sehingga
-// batas <Suspense> yang di-stream tetap 100% cocok dengan SSR saat hydration.
 export function PreferencesProvider({ children }: { children: ReactNode }) {
   return children;
 }
@@ -60,19 +55,11 @@ export function usePreferences() {
     });
   }, [setSavedPrefs]);
 
-  const setHijriOffset = useCallback(
-    (hijriOffset: -1 | 0 | 1) => {
-      setSavedPrefs((prev) => ({ ...DEFAULT_PREFERENCES, ...prev, hijriOffset }));
-    },
-    [setSavedPrefs]
-  );
-
   return {
     prefs,
     hydrated,
     setArabicSize,
     toggleTransliteration,
     toggleTranslation,
-    setHijriOffset,
   };
 }

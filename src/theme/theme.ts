@@ -1,4 +1,5 @@
 import { createTheme } from "@mui/material/styles";
+import { COLORS } from "@/theme/tokens";
 
 export const dzikrTheme = createTheme({
   cssVariables: {
@@ -8,59 +9,59 @@ export const dzikrTheme = createTheme({
     light: {
       palette: {
         primary: {
-          main: "#0f5d4e",
-          light: "#167d69",
-          dark: "#0b473c",
-          contrastText: "#ffffff",
+          main: COLORS.light.primary,
+          light: COLORS.light.primaryLight,
+          dark: COLORS.light.primaryDark,
+          contrastText: COLORS.light.primaryContrast,
         },
         secondary: {
-          main: "#a97c2f",
-          contrastText: "#ffffff",
+          main: COLORS.light.secondary,
+          contrastText: COLORS.light.secondaryContrast,
         },
         background: {
-          default: "#faf8f4",
-          paper: "#ffffff",
+          default: COLORS.light.bgDefault,
+          paper: COLORS.light.bgPaper,
         },
         text: {
-          primary: "#18231f",
-          secondary: "#53645d",
+          primary: COLORS.light.textPrimary,
+          secondary: COLORS.light.textSecondary,
         },
-        divider: "#e5dfd2",
+        divider: COLORS.light.divider,
       },
     },
     dark: {
       palette: {
         primary: {
-          main: "#34d399",
-          light: "#6ee7b7",
-          dark: "#10b981",
-          contrastText: "#0b1412",
+          main: COLORS.dark.primary,
+          light: COLORS.dark.primaryLight,
+          dark: COLORS.dark.primaryDark,
+          contrastText: COLORS.dark.primaryContrast,
         },
         secondary: {
-          main: "#dfb362",
-          contrastText: "#0b1412",
+          main: COLORS.dark.secondary,
+          contrastText: COLORS.dark.secondaryContrast,
         },
         background: {
-          default: "#0b1412",
-          paper: "#12201c",
+          default: COLORS.dark.bgDefault,
+          paper: COLORS.dark.bgPaper,
         },
         text: {
-          primary: "#f2efe9",
-          secondary: "#a3b3ad",
+          primary: COLORS.dark.textPrimary,
+          secondary: COLORS.dark.textSecondary,
         },
-        divider: "#233a34",
+        divider: COLORS.dark.divider,
       },
     },
   },
   shape: {
-    borderRadius: 14,
+    borderRadius: 4,
   },
   typography: {
     fontFamily: '"Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif',
-    h1: { fontWeight: 700, letterSpacing: "-0.02em" },
+    h1: { fontWeight: 800, letterSpacing: "-0.02em" },
     h2: { fontWeight: 700, letterSpacing: "-0.015em" },
     h3: { fontWeight: 700 },
-    h4: { fontWeight: 700 },
+    h4: { fontWeight: 700, letterSpacing: "-0.015em" },
     h5: { fontWeight: 700 },
     h6: { fontWeight: 700 },
     button: {
@@ -82,7 +83,7 @@ export const dzikrTheme = createTheme({
       },
       styleOverrides: {
         root: ({ theme }) => ({
-          borderRadius: 22,
+          borderRadius: 16,
           borderColor: (theme.vars || theme).palette.divider,
           backgroundImage: "none",
         }),
@@ -98,7 +99,7 @@ export const dzikrTheme = createTheme({
     MuiButton: {
       styleOverrides: {
         root: {
-          borderRadius: 12,
+          borderRadius: 10,
           boxShadow: "none",
           "&:hover": {
             boxShadow: "none",
@@ -110,7 +111,7 @@ export const dzikrTheme = createTheme({
       styleOverrides: {
         root: {
           fontWeight: 600,
-          borderRadius: 10,
+          borderRadius: 8,
         },
       },
     },
@@ -121,15 +122,15 @@ export const dzikrTheme = createTheme({
           fontWeight: 600,
           borderColor: (theme.vars || theme).palette.divider,
           "&.Mui-selected": {
-            backgroundColor: "rgba(15, 93, 78, 0.12)",
+            backgroundColor: COLORS.light.primarySoft,
             color: (theme.vars || theme).palette.primary.main,
             "&:hover": {
-              backgroundColor: "rgba(15, 93, 78, 0.18)",
+              backgroundColor: COLORS.light.primarySoftHover,
             },
             ...theme.applyStyles("dark", {
-              backgroundColor: "rgba(52, 211, 153, 0.18)",
+              backgroundColor: COLORS.dark.primarySoft,
               "&:hover": {
-                backgroundColor: "rgba(52, 211, 153, 0.26)",
+                backgroundColor: COLORS.dark.primarySoftHover,
               },
             }),
           },
@@ -139,7 +140,7 @@ export const dzikrTheme = createTheme({
     MuiOutlinedInput: {
       styleOverrides: {
         root: {
-          borderRadius: 14,
+          borderRadius: 12,
         },
       },
     },

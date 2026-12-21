@@ -14,6 +14,8 @@ import Typography from "@mui/material/Typography";
 import { useColorScheme } from "@mui/material/styles";
 import { Moon, Sun, Sparkles } from "lucide-react";
 import { useHydrated } from "@/lib/storage";
+import { IconBadge } from "@/components/ui";
+import { COLORS, RADII } from "@/theme/tokens";
 
 const NAV_LINKS = [
   { href: "/", label: "Beranda" },
@@ -48,10 +50,10 @@ export function Header() {
       sx={(theme) => ({
         borderBottom: 1,
         borderColor: "divider",
-        bgcolor: "rgba(250, 248, 244, 0.9)",
+        bgcolor: COLORS.light.bgHeader,
         backdropFilter: "blur(12px)",
         ...theme.applyStyles("dark", {
-          bgcolor: "rgba(11, 20, 18, 0.9)",
+          bgcolor: COLORS.dark.bgHeader,
         }),
       })}
     >
@@ -68,20 +70,9 @@ export function Header() {
               color: "text.primary",
             }}
           >
-            <Box
-              sx={{
-                width: 36,
-                height: 36,
-                borderRadius: 2.5,
-                bgcolor: "primary.main",
-                color: "primary.contrastText",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
+            <IconBadge size="md" variant="solid">
               <Sparkles size={18} />
-            </Box>
+            </IconBadge>
             <Box sx={{ lineHeight: 1 }}>
               <Typography variant="subtitle1" sx={{ fontWeight: 800, lineHeight: 1.15 }}>
                 DzikrGo
@@ -110,18 +101,18 @@ export function Header() {
                   sx={(theme) => ({
                     px: 1.75,
                     py: 0.9,
-                    borderRadius: 2.5,
+                    borderRadius: RADII.md,
                     fontSize: "0.875rem",
                     color: active ? "primary.main" : "text.secondary",
-                    bgcolor: active ? "rgba(15, 93, 78, 0.1)" : "transparent",
+                    bgcolor: active ? COLORS.light.primarySoft : "transparent",
                     "&:hover": {
-                      bgcolor: "rgba(15, 93, 78, 0.08)",
+                      bgcolor: COLORS.light.primarySoft,
                       color: active ? "primary.main" : "text.primary",
                     },
                     ...theme.applyStyles("dark", {
-                      bgcolor: active ? "rgba(52, 211, 153, 0.16)" : "transparent",
+                      bgcolor: active ? COLORS.dark.primarySoft : "transparent",
                       "&:hover": {
-                        bgcolor: "rgba(52, 211, 153, 0.12)",
+                        bgcolor: COLORS.dark.primarySoft,
                         color: active ? "primary.main" : "text.primary",
                       },
                     }),
@@ -141,12 +132,12 @@ export function Header() {
                 border: 1,
                 borderColor: "divider",
                 bgcolor: "background.paper",
-                borderRadius: 2.5,
+                borderRadius: RADII.md,
                 width: 38,
                 height: 38,
               }}
             >
-              {isDark ? <Sun size={18} color="#dfb362" /> : <Moon size={18} />}
+              {isDark ? <Sun size={18} color={COLORS.dark.secondary} /> : <Moon size={18} />}
             </IconButton>
           </Tooltip>
         </Toolbar>

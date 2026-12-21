@@ -22,7 +22,9 @@ import {
   RotateCcw,
 } from "lucide-react";
 import type { PrayerItem } from "@/types/prayer";
-import { usePreferences, type ArabicFontSize } from "@/hooks/usePreferences";
+import { usePreferences } from "@/hooks/usePreferences";
+import { ArabicText } from "@/components/ui";
+import { COLORS, RADII } from "@/theme/tokens";
 
 interface PrayerCardProps {
   prayer: PrayerItem;
@@ -35,13 +37,6 @@ interface PrayerCardProps {
   onIncrement?: () => void;
   onResetCounter?: () => void;
 }
-
-const ARABIC_FONT_SIZE: Record<ArabicFontSize, { xs: string; sm: string; lh: number }> = {
-  sm: { xs: "1.5rem", sm: "1.65rem", lh: 2.2 },
-  md: { xs: "1.8rem", sm: "2rem", lh: 2.3 },
-  lg: { xs: "2.05rem", sm: "2.35rem", lh: 2.35 },
-  xl: { xs: "2.35rem", sm: "2.7rem", lh: 2.4 },
-};
 
 export function PrayerCard({
   prayer,
@@ -64,7 +59,6 @@ export function PrayerCard({
     100,
     Math.round((currentCount / Math.max(1, prayer.repeatCount)) * 100)
   );
-  const arabicMetrics = ARABIC_FONT_SIZE[prefs.arabicSize];
 
   const handleCopy = async () => {
     const text = [
@@ -94,12 +88,12 @@ export function PrayerCard({
         sx={(theme) => ({
           borderColor: isComplete ? "primary.main" : "divider",
           boxShadow: isComplete
-            ? "0 0 0 1px rgba(15, 93, 78, 0.35)"
+            ? `0 0 0 1px ${COLORS.light.primaryBorder}`
             : "none",
           transition: "border-color 180ms ease, box-shadow 180ms ease",
           ...theme.applyStyles("dark", {
             boxShadow: isComplete
-              ? "0 0 0 1px rgba(52, 211, 153, 0.4)"
+              ? `0 0 0 1px ${COLORS.dark.primaryBorder}`
               : "none",
           }),
         })}
@@ -168,7 +162,7 @@ export function PrayerCard({
                   sx={{
                     border: 1,
                     borderColor: "divider",
-                    borderRadius: 2.5,
+                    borderRadius: RADII.md,
                     width: 36,
                     height: 36,
                   }}
@@ -190,12 +184,12 @@ export function PrayerCard({
                   sx={(theme) => ({
                     border: 1,
                     borderColor: bookmarked ? "secondary.main" : "divider",
-                    bgcolor: bookmarked ? "rgba(169, 124, 47, 0.12)" : "transparent",
-                    borderRadius: 2.5,
+                    bgcolor: bookmarked ? COLORS.light.secondarySoft : "transparent",
+                    borderRadius: RADII.md,
                     width: 36,
                     height: 36,
                     ...theme.applyStyles("dark", {
-                      bgcolor: bookmarked ? "rgba(223, 179, 98, 0.16)" : "transparent",
+                      bgcolor: bookmarked ? COLORS.dark.secondarySoft : "transparent",
                     }),
                   })}
                 >
@@ -205,31 +199,9 @@ export function PrayerCard({
             </Stack>
           </Stack>
 
-          {/* Kotak Teks Arab */}
-          <Box
-            sx={(theme) => ({
-              mt: 2.5,
-              px: { xs: 2, sm: 3 },
-              py: 2.5,
-              borderRadius: 3.5,
-              bgcolor: "#f4f1ea",
-              ...theme.applyStyles("dark", {
-                bgcolor: "rgba(255, 255, 255, 0.04)",
-              }),
-            })}
-          >
-            <Typography
-              className="font-arabic"
-              sx={{
-                whiteSpace: "pre-line",
-                textAlign: "right",
-                fontSize: { xs: arabicMetrics.xs, sm: arabicMetrics.sm },
-                lineHeight: arabicMetrics.lh,
-                color: "text.primary",
-              }}
-            >
-              {prayer.arabic}
-            </Typography>
+          {/* Kotak Teks Arab Reusable */}
+          <Box sx={{ mt: 2.5 }}>
+            <ArabicText text={prayer.arabic} size={prefs.arabicSize} framed />
           </Box>
 
           {/* Transliterasi Latin */}
@@ -334,7 +306,7 @@ export function PrayerCard({
                         sx={{
                           border: 1,
                           borderColor: "divider",
-                          borderRadius: 2.5,
+                          borderRadius: RADII.md,
                           width: 38,
                           height: 38,
                         }}

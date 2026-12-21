@@ -2,6 +2,7 @@
 
 import Skeleton from "@mui/material/Skeleton";
 import Stack from "@mui/material/Stack";
+import { RADII } from "@/theme/tokens";
 
 export function CollectionSkeleton() {
   return (
@@ -11,10 +12,10 @@ export function CollectionSkeleton() {
         <Skeleton variant="rounded" width={260} height={36} />
         <Skeleton variant="rounded" width="80%" height={20} />
       </Stack>
-      <Skeleton variant="rounded" height={58} sx={{ borderRadius: 3 }} />
+      <Skeleton variant="rounded" height={58} sx={{ borderRadius: RADII.lg }} />
       <Stack spacing={2}>
-        <Skeleton variant="rounded" height={220} sx={{ borderRadius: 5 }} />
-        <Skeleton variant="rounded" height={220} sx={{ borderRadius: 5 }} />
+        <Skeleton variant="rounded" height={220} sx={{ borderRadius: RADII.xl }} />
+        <Skeleton variant="rounded" height={220} sx={{ borderRadius: RADII.xl }} />
       </Stack>
     </Stack>
   );

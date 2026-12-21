@@ -8,6 +8,7 @@ import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
 import Typography from "@mui/material/Typography";
 import { RotateCcw, Type } from "lucide-react";
 import { usePreferences, type ArabicFontSize } from "@/hooks/usePreferences";
+import { RADII } from "@/theme/tokens";
 
 interface ReaderControlsProps {
   showReset?: boolean;
@@ -41,7 +42,7 @@ export function ReaderControls({
       variant="outlined"
       sx={{
         p: { xs: 1.75, sm: 2 },
-        borderRadius: 4,
+        borderRadius: RADII.lg,
         borderColor: "divider",
       }}
     >

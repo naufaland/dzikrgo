@@ -6,7 +6,6 @@ import { useState, type FormEvent } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
-import CardActionArea from "@mui/material/CardActionArea";
 import CardContent from "@mui/material/CardContent";
 import Chip from "@mui/material/Chip";
 import Grid from "@mui/material/Grid";
@@ -15,7 +14,6 @@ import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import {
-  ArrowRight,
   BookOpen,
   CalendarDays,
   CircleDot,
@@ -28,6 +26,8 @@ import {
   Sunset,
 } from "lucide-react";
 import { HijriBanner } from "@/components/hijri/HijriBanner";
+import { ActionCard, IconBadge, SectionHeader } from "@/components/ui";
+import { COLORS, RADII } from "@/theme/tokens";
 import {
   CATEGORY_META,
   getCollectionHref,
@@ -106,7 +106,7 @@ export function HomeView({ collections }: HomeViewProps) {
             value={searchText}
             onChange={(e) => setSearchText(e.target.value)}
             placeholder="Cari cepat doa... (rajab, hujan, gelisah, tidur, safar)"
-            sx={{ bgcolor: "background.paper", borderRadius: 3.5 }}
+            sx={{ bgcolor: "background.paper", borderRadius: RADII.lg }}
             slotProps={{
               input: {
                 startAdornment: (
@@ -120,7 +120,7 @@ export function HomeView({ collections }: HomeViewProps) {
                       type="submit"
                       variant="contained"
                       size="small"
-                      sx={{ px: 2, py: 0.5, borderRadius: 2 }}
+                      sx={{ px: 2, py: 0.5, borderRadius: RADII.sm }}
                     >
                       Cari
                     </Button>
@@ -141,15 +141,15 @@ export function HomeView({ collections }: HomeViewProps) {
             px: 2.5,
             py: 1.1,
             whiteSpace: "nowrap",
-            bgcolor: "rgba(15, 93, 78, 0.08)",
-            borderColor: "rgba(15, 93, 78, 0.3)",
+            bgcolor: COLORS.light.primarySoft,
+            borderColor: COLORS.light.primaryBorder,
             "&:hover": {
               bgcolor: "primary.main",
               color: "primary.contrastText",
             },
             ...theme.applyStyles("dark", {
-              bgcolor: "rgba(52, 211, 153, 0.14)",
-              borderColor: "rgba(52, 211, 153, 0.3)",
+              bgcolor: COLORS.dark.primarySoft,
+              borderColor: COLORS.dark.primaryBorder,
             }),
           })}
         >
@@ -159,80 +159,29 @@ export function HomeView({ collections }: HomeViewProps) {
 
       {/* Akses Cepat Dzikir Rutin */}
       <Stack spacing={2}>
-        <Stack
-          direction="row"
-          spacing={2}
-          sx={{ justifyContent: "space-between", alignItems: "flex-end" }}
-        >
-          <Box>
-            <Typography variant="h6">Dzikir Rutin Harian</Typography>
-            <Typography variant="caption" color="text.secondary">
-              Dilengkapi penghitung tap otomatis yang tersimpan per hari di perangkatmu.
-            </Typography>
-          </Box>
-          <Button
-            component={Link}
-            href="/rutin"
-            size="small"
-            endIcon={<ArrowRight size={14} />}
-            sx={{ flexShrink: 0 }}
-          >
-            Lihat semua
-          </Button>
-        </Stack>
+        <SectionHeader
+          title="Dzikir Rutin Harian"
+          subtitle="Dilengkapi penghitung tap otomatis yang tersimpan per hari di perangkatmu."
+          actionHref="/rutin"
+          actionLabel="Lihat semua"
+        />
 
         <Grid container spacing={2}>
           {ROUTINE_SHORTCUTS.map(({ slug, label, sub, icon: Icon }) => (
             <Grid key={slug} size={{ xs: 6, md: 3 }}>
-              <Card
-                sx={{
-                  height: "100%",
-                  transition: "border-color 150ms ease",
-                  "&:hover": { borderColor: "primary.main" },
-                }}
-              >
-                <CardActionArea
-                  component={Link}
-                  href={`/rutin/${slug}`}
-                  sx={{ height: "100%", display: "flex", alignItems: "stretch" }}
-                >
-                  <CardContent
-                    sx={{
-                      width: "100%",
-                      display: "flex",
-                      flexDirection: "column",
-                      justifyContent: "space-between",
-                      gap: 2,
-                    }}
-                  >
-                    <Box
-                      sx={(theme) => ({
-                        width: 40,
-                        height: 40,
-                        borderRadius: 2.5,
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        color: "primary.main",
-                        bgcolor: "rgba(15, 93, 78, 0.1)",
-                        ...theme.applyStyles("dark", {
-                          bgcolor: "rgba(52, 211, 153, 0.16)",
-                        }),
-                      })}
-                    >
-                      <Icon size={20} />
-                    </Box>
-                    <Box>
-                      <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
-                        {label}
-                      </Typography>
-                      <Typography variant="caption" color="text.secondary">
-                        {sub}
-                      </Typography>
-                    </Box>
-                  </CardContent>
-                </CardActionArea>
-              </Card>
+              <ActionCard href={`/rutin/${slug}`} padding={2.25}>
+                <IconBadge size="md">
+                  <Icon size={20} />
+                </IconBadge>
+                <Box sx={{ mt: 2 }}>
+                  <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
+                    {label}
+                  </Typography>
+                  <Typography variant="caption" color="text.secondary">
+                    {sub}
+                  </Typography>
+                </Box>
+              </ActionCard>
             </Grid>
           ))}
         </Grid>
@@ -240,12 +189,10 @@ export function HomeView({ collections }: HomeViewProps) {
 
       {/* 4 Kategori Utama */}
       <Stack spacing={2}>
-        <Box>
-          <Typography variant="h6">Jelajahi 4 Kategori Utama</Typography>
-          <Typography variant="caption" color="text.secondary">
-            Disusun rapi mengacu pada kitab Hisnul Muslim dan kebutuhan ibadah harian.
-          </Typography>
-        </Box>
+        <SectionHeader
+          title="Jelajahi 4 Kategori Utama"
+          subtitle="Disusun rapi mengacu pada kitab Hisnul Muslim dan kebutuhan ibadah harian."
+        />
 
         <Grid container spacing={2.5}>
           {(
@@ -260,24 +207,9 @@ export function HomeView({ collections }: HomeViewProps) {
                 <Card sx={{ height: "100%" }}>
                   <CardContent sx={{ p: 2.75 }}>
                     <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
-                      <Box
-                        sx={(theme) => ({
-                          width: 42,
-                          height: 42,
-                          borderRadius: 2.5,
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          color: "primary.main",
-                          flexShrink: 0,
-                          bgcolor: "rgba(15, 93, 78, 0.1)",
-                          ...theme.applyStyles("dark", {
-                            bgcolor: "rgba(52, 211, 153, 0.16)",
-                          }),
-                        })}
-                      >
+                      <IconBadge size="lg">
                         <Icon size={20} />
-                      </Box>
+                      </IconBadge>
                       <Box>
                         <Typography
                           variant="caption"

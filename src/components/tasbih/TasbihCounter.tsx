@@ -15,6 +15,8 @@ import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
 import Typography from "@mui/material/Typography";
 import { RotateCcw, Smartphone, Sparkles } from "lucide-react";
 import { TASBIH_PRESETS, useTasbih } from "@/hooks/useTasbih";
+import { ArabicText } from "@/components/ui";
+import { COLORS, RADII } from "@/theme/tokens";
 
 const TARGET_OPTIONS = [
   { value: 33, label: "33x" },
@@ -47,7 +49,6 @@ export function TasbihCounter() {
 
   return (
     <Stack spacing={3} sx={{ maxWidth: 560, mx: "auto" }}>
-      {/* Pilih Preset Kalimat Thayyibah */}
       <Card>
         <CardContent sx={{ p: 2.25, "&:last-child": { pb: 2.25 } }}>
           <Typography
@@ -81,7 +82,6 @@ export function TasbihCounter() {
         </CardContent>
       </Card>
 
-      {/* Kartu Utama Tasbih */}
       <Card>
         <CardContent
           sx={{
@@ -93,12 +93,7 @@ export function TasbihCounter() {
             textAlign: "center",
           }}
         >
-          <Typography
-            className="font-arabic"
-            sx={{ fontSize: { xs: "2rem", sm: "2.4rem" }, lineHeight: 2.1 }}
-          >
-            {activePreset.arabic}
-          </Typography>
+          <ArabicText text={activePreset.arabic} size="lg" align="center" />
           <Typography
             variant="body2"
             color="primary"
@@ -107,7 +102,6 @@ export function TasbihCounter() {
             {activePreset.latin}
           </Typography>
 
-          {/* Tombol Lingkaran Besar dengan Material Ripple & CircularProgress */}
           <Box
             sx={{
               position: "relative",
@@ -124,10 +118,7 @@ export function TasbihCounter() {
               value={100}
               size={244}
               thickness={3.2}
-              sx={{
-                position: "absolute",
-                color: "action.hover",
-              }}
+              sx={{ position: "absolute", color: "action.hover" }}
             />
             <CircularProgress
               variant="determinate"
@@ -137,9 +128,7 @@ export function TasbihCounter() {
               color={reachedTarget ? "secondary" : "primary"}
               sx={{
                 position: "absolute",
-                "& .MuiCircularProgress-circle": {
-                  strokeLinecap: "round",
-                },
+                "& .MuiCircularProgress-circle": { strokeLinecap: "round" },
               }}
             />
 
@@ -156,13 +145,11 @@ export function TasbihCounter() {
                 justifyContent: "center",
                 border: 1,
                 borderColor: "divider",
-                bgcolor: "#f6f3ec",
+                bgcolor: COLORS.light.bgTasbihPad,
                 transition: "transform 100ms ease",
-                "&:active": {
-                  transform: "scale(0.96)",
-                },
+                "&:active": { transform: "scale(0.96)" },
                 ...theme.applyStyles("dark", {
-                  bgcolor: "rgba(52, 211, 153, 0.08)",
+                  bgcolor: COLORS.dark.bgTasbihPad,
                 }),
               })}
             >
@@ -197,14 +184,13 @@ export function TasbihCounter() {
           </Box>
 
           {reachedTarget && (
-            <Alert severity="success" sx={{ mt: 2.5, borderRadius: 3 }}>
+            <Alert severity="success" sx={{ mt: 2.5, borderRadius: RADII.lg }}>
               Alhamdulillah, target {target}x tercapai!
             </Alert>
           )}
 
           <Divider flexItem sx={{ my: 3 }} />
 
-          {/* Kontrol Target & Reset */}
           <Stack spacing={2} sx={{ width: "100%" }}>
             <Stack
               direction="row"

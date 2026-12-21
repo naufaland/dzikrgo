@@ -7,22 +7,38 @@ import Button from "@mui/material/Button";
 import Chip from "@mui/material/Chip";
 import Paper from "@mui/material/Paper";
 import Stack from "@mui/material/Stack";
-import ToggleButton from "@mui/material/ToggleButton";
-import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
 import Typography from "@mui/material/Typography";
-import { CalendarDays, ArrowRight, SlidersHorizontal } from "lucide-react";
+import { ArrowRight, CalendarDays, MoonStar } from "lucide-react";
 import { getHijriDate, getHijriMonthMeta } from "@/lib/hijri";
-import { usePreferences } from "@/hooks/usePreferences";
+import { useHydrated } from "@/lib/storage";
+import { COLORS, RADII } from "@/theme/tokens";
+
+function formatGregorianId(date: Date): string {
+  try {
+    return new Intl.DateTimeFormat("id-ID", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    }).format(date);
+  } catch {
+    return "";
+  }
+}
 
 export function HijriBanner() {
-  const { prefs, hydrated, setHijriOffset } = usePreferences();
+  const hydrated = useHydrated();
 
-  const hijri = useMemo(
-    () => (hydrated ? getHijriDate(new Date(), prefs.hijriOffset) : null),
-    [hydrated, prefs.hijriOffset]
-  );
+  const dateInfo = useMemo(() => {
+    if (!hydrated) return null;
+    const now = new Date();
+    return {
+      hijri: getHijriDate(now),
+      gregorian: formatGregorianId(now),
+    };
+  }, [hydrated]);
 
-  const monthMeta = getHijriMonthMeta(hijri?.month ?? 7);
+  const monthMeta = getHijriMonthMeta(dateInfo?.hijri.month ?? 7);
   const targetSlug = monthMeta.collectionSlug ?? "bulan-rajab";
 
   return (
@@ -31,189 +47,205 @@ export function HijriBanner() {
       sx={(theme) => ({
         position: "relative",
         overflow: "hidden",
-        borderRadius: 5,
-        p: { xs: 3, sm: 4 },
+        borderRadius: RADII.xl,
+        p: { xs: 2.75, sm: 3.75 },
         color: "#ffffff",
-        border: 1,
-        borderColor: "rgba(15, 93, 78, 0.2)",
-        background:
-          "linear-gradient(135deg, #0f5d4e 0%, #126b5a 55%, #0b473c 100%)",
+        border: `1px solid ${COLORS.light.bannerBorder}`,
+        background: COLORS.light.bannerGradient,
         ...theme.applyStyles("dark", {
-          borderColor: "rgba(52, 211, 153, 0.25)",
-          background:
-            "linear-gradient(135deg, #122e27 0%, #14372e 55%, #0d221d 100%)",
+          border: `1px solid ${COLORS.dark.bannerBorder}`,
+          background: COLORS.dark.bannerGradient,
         }),
       })}
     >
+      {/* Garis aksen emas tipis di sisi atas */}
+      <Box
+        aria-hidden="true"
+        sx={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          height: 3,
+          background: COLORS.goldAccent.topLine,
+        }}
+      />
+
+      {/* Ornamen geometris bintang delapan Islami halus di sisi kanan */}
       <Box
         aria-hidden="true"
         sx={{
           pointerEvents: "none",
           position: "absolute",
-          top: -64,
-          right: -64,
-          width: 220,
-          height: 220,
-          borderRadius: "50%",
-          bgcolor: "rgba(255,255,255,0.1)",
-          filter: "blur(48px)",
-        }}
-      />
-
-      <Stack
-        direction={{ xs: "column", sm: "row" }}
-        spacing={3}
-        sx={{
-          position: "relative",
-          justifyContent: "space-between",
-          alignItems: { xs: "flex-start", sm: "flex-end" },
+          right: { xs: -45, sm: 16 },
+          top: "50%",
+          transform: "translateY(-50%)",
+          width: { xs: 200, sm: 230 },
+          height: { xs: 200, sm: 230 },
+          opacity: 0.1,
         }}
       >
-        <Stack spacing={1.75} sx={{ maxWidth: 560 }}>
-          <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap" }}>
+        <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="40" y="40" width="120" height="120" stroke="white" strokeWidth="2" />
+          <rect
+            x="40"
+            y="40"
+            width="120"
+            height="120"
+            transform="rotate(45 100 100)"
+            stroke="white"
+            strokeWidth="2"
+          />
+          <circle cx="100" cy="100" r="46" stroke={COLORS.dark.secondary} strokeWidth="1.5" />
+          <circle cx="100" cy="100" r="82" stroke="white" strokeWidth="1" strokeDasharray="4 6" />
+        </svg>
+      </Box>
+
+      <Stack spacing={1.5} sx={{ position: "relative", maxWidth: 620 }}>
+        <Stack
+          direction="row"
+          spacing={1}
+          useFlexGap
+          sx={{ alignItems: "center", flexWrap: "wrap" }}
+        >
+          <Stack
+            direction="row"
+            spacing={0.75}
+            sx={{
+              alignItems: "center",
+              color: COLORS.goldAccent.text,
+              fontSize: "0.72rem",
+              fontWeight: 700,
+              letterSpacing: "0.08em",
+              textTransform: "uppercase",
+            }}
+          >
+            <MoonStar size={14} />
+            <span>Kalender Hijriah Hari Ini</span>
+          </Stack>
+
+          {monthMeta.isSacredMonth && (
             <Chip
               size="small"
-              icon={<CalendarDays size={14} color="#ffffff" />}
-              label={hijri ? hijri.formatted : "Kalender Hijriah"}
+              label="Bulan Haram"
               sx={{
-                bgcolor: "rgba(255,255,255,0.16)",
-                color: "#ffffff",
-                backdropFilter: "blur(6px)",
-                px: 0.5,
+                height: 22,
+                fontSize: "0.7rem",
+                borderRadius: "6px",
+                bgcolor: COLORS.goldAccent.badgeBg,
+                color: COLORS.goldAccent.badgeText,
+                border: `1px solid ${COLORS.goldAccent.badgeBorder}`,
               }}
             />
-            {monthMeta.isSacredMonth && (
-              <Chip
-                size="small"
-                label="Bulan Haram"
-                sx={{
-                  bgcolor: "rgba(252, 211, 77, 0.22)",
-                  color: "#fef3c7",
-                }}
-              />
-            )}
-          </Stack>
-
-          <Box>
-            <Typography
-              variant="h4"
-              component="h1"
-              sx={{ fontSize: { xs: "1.55rem", sm: "1.95rem" }, color: "#fff" }}
-            >
-              Momen Bulan {monthMeta.name}
-            </Typography>
-            <Typography
-              variant="body2"
-              sx={{
-                mt: 0.75,
-                color: "rgba(255,255,255,0.86)",
-                lineHeight: 1.65,
-                fontSize: { xs: "0.875rem", sm: "0.95rem" },
-              }}
-            >
-              {monthMeta.highlightNote}
-            </Typography>
-          </Box>
-
-          <Stack direction="row" spacing={1.25} useFlexGap sx={{ pt: 0.5, flexWrap: "wrap" }}>
-            <Button
-              component={Link}
-              href={`/momen/${targetSlug}`}
-              variant="contained"
-              endIcon={<ArrowRight size={16} />}
-              sx={{
-                bgcolor: "#ffffff",
-                color: "#0f5d4e",
-                "&:hover": { bgcolor: "#fef9ef" },
-              }}
-            >
-              Baca Doa Bulan {monthMeta.name}
-            </Button>
-
-            {targetSlug !== "bulan-rajab" && (
-              <Button
-                component={Link}
-                href="/momen/bulan-rajab"
-                variant="outlined"
-                sx={{
-                  borderColor: "rgba(255,255,255,0.3)",
-                  color: "#ffffff",
-                  bgcolor: "rgba(255,255,255,0.1)",
-                  "&:hover": {
-                    borderColor: "rgba(255,255,255,0.5)",
-                    bgcolor: "rgba(255,255,255,0.2)",
-                  },
-                }}
-              >
-                Doa Bulan Rajab
-              </Button>
-            )}
-
-            <Button
-              component={Link}
-              href="/momen"
-              variant="outlined"
-              sx={{
-                borderColor: "rgba(255,255,255,0.3)",
-                color: "#ffffff",
-                bgcolor: "rgba(255,255,255,0.1)",
-                "&:hover": {
-                  borderColor: "rgba(255,255,255,0.5)",
-                  bgcolor: "rgba(255,255,255,0.2)",
-                },
-              }}
-            >
-              Semua Momen
-            </Button>
-          </Stack>
+          )}
         </Stack>
 
-        <Paper
-          elevation={0}
+        <Box>
+          <Typography
+            variant="h4"
+            component="h1"
+            sx={{
+              fontSize: { xs: "1.65rem", sm: "2.1rem" },
+              fontWeight: 800,
+              lineHeight: 1.2,
+              color: "#ffffff",
+            }}
+          >
+            {dateInfo ? dateInfo.hijri.formatted : `Bulan ${monthMeta.name}`}
+          </Typography>
+
+          {dateInfo?.gregorian && (
+            <Stack
+              direction="row"
+              spacing={0.75}
+              sx={{
+                mt: 0.6,
+                alignItems: "center",
+                color: "rgba(255,255,255,0.74)",
+              }}
+            >
+              <CalendarDays size={13} />
+              <Typography variant="caption" sx={{ fontSize: "0.8rem" }}>
+                {dateInfo.gregorian}
+              </Typography>
+            </Stack>
+          )}
+        </Box>
+
+        <Typography
+          variant="body2"
           sx={{
-            display: "flex",
-            alignItems: "center",
-            gap: 1,
-            px: 1.5,
-            py: 0.85,
-            borderRadius: 3,
-            bgcolor: "rgba(0,0,0,0.2)",
-            border: "1px solid rgba(255,255,255,0.16)",
-            color: "#ffffff",
+            maxWidth: 540,
+            color: "rgba(255,255,255,0.88)",
+            lineHeight: 1.65,
+            fontSize: { xs: "0.875rem", sm: "0.94rem" },
           }}
         >
-          <SlidersHorizontal size={14} />
-          <Typography variant="caption" sx={{ color: "rgba(255,255,255,0.85)" }}>
-            Hilal:
-          </Typography>
-          <ToggleButtonGroup
-            size="small"
-            exclusive
-            value={hydrated ? prefs.hijriOffset : 0}
-            onChange={(_, val: -1 | 0 | 1 | null) => {
-              if (val !== null) setHijriOffset(val);
-            }}
-            aria-label="Koreksi tanggal hilal"
+          <strong>Amalan Bulan {monthMeta.name}:</strong> {monthMeta.highlightNote}
+        </Typography>
+
+        <Stack
+          direction="row"
+          spacing={1.25}
+          useFlexGap
+          sx={{ pt: 0.5, flexWrap: "wrap" }}
+        >
+          <Button
+            component={Link}
+            href={`/momen/${targetSlug}`}
+            variant="contained"
+            endIcon={<ArrowRight size={16} />}
             sx={{
-              "& .MuiToggleButton-root": {
-                px: 1,
-                py: 0.25,
-                fontSize: "0.75rem",
-                color: "rgba(255,255,255,0.85)",
-                borderColor: "rgba(255,255,255,0.22)",
-                "&.Mui-selected": {
-                  bgcolor: "#ffffff",
-                  color: "#0f5d4e",
-                  "&:hover": { bgcolor: "#fef9ef" },
+              borderRadius: RADII.md,
+              px: 2.25,
+              py: 1,
+              bgcolor: "#ffffff",
+              color: COLORS.light.primaryDark,
+              fontWeight: 700,
+              "&:hover": { bgcolor: "#fef9ef" },
+            }}
+          >
+            Baca Doa Bulan {monthMeta.name}
+          </Button>
+
+          {targetSlug !== "bulan-rajab" && (
+            <Button
+              component={Link}
+              href="/momen/bulan-rajab"
+              variant="outlined"
+              sx={{
+                borderRadius: RADII.md,
+                borderColor: "rgba(255,255,255,0.32)",
+                color: "#ffffff",
+                bgcolor: "rgba(255,255,255,0.08)",
+                "&:hover": {
+                  borderColor: "rgba(255,255,255,0.55)",
+                  bgcolor: "rgba(255,255,255,0.16)",
                 },
+              }}
+            >
+              Doa Bulan Rajab
+            </Button>
+          )}
+
+          <Button
+            component={Link}
+            href="/momen"
+            variant="outlined"
+            sx={{
+              borderRadius: RADII.md,
+              borderColor: "rgba(255,255,255,0.32)",
+              color: "#ffffff",
+              bgcolor: "rgba(255,255,255,0.08)",
+              "&:hover": {
+                borderColor: "rgba(255,255,255,0.55)",
+                bgcolor: "rgba(255,255,255,0.16)",
               },
             }}
           >
-            <ToggleButton value={-1}>-1</ToggleButton>
-            <ToggleButton value={0}>0</ToggleButton>
-            <ToggleButton value={1}>+1</ToggleButton>
-          </ToggleButtonGroup>
-        </Paper>
+            Lihat 12 Bulan
+          </Button>
+        </Stack>
       </Stack>
     </Paper>
   );
