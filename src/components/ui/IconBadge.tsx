@@ -2,12 +2,13 @@
 
 import type { ReactNode } from "react";
 import Box from "@mui/material/Box";
-import { COLORS, RADII } from "@/theme/tokens";
+import { COLORS, RADII, type BadgeTone } from "@/theme/tokens";
 
 interface IconBadgeProps {
   children: ReactNode;
   size?: "sm" | "md" | "lg";
   variant?: "soft" | "solid" | "muted";
+  tone?: BadgeTone;
 }
 
 const SIZE_MAP = {
@@ -20,8 +21,10 @@ export function IconBadge({
   children,
   size = "md",
   variant = "soft",
+  tone = "primary",
 }: IconBadgeProps) {
   const dim = SIZE_MAP[size];
+  const palette = COLORS.tones[tone];
 
   return (
     <Box
@@ -44,10 +47,11 @@ export function IconBadge({
           color: "text.secondary",
         }),
         ...(variant === "soft" && {
-          color: "primary.main",
-          bgcolor: COLORS.light.primarySoft,
+          color: palette.light.color,
+          bgcolor: palette.light.bg,
           ...theme.applyStyles("dark", {
-            bgcolor: COLORS.dark.primarySoft,
+            color: palette.dark.color,
+            bgcolor: palette.dark.bg,
           }),
         }),
       })}

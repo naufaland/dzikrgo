@@ -18,7 +18,7 @@ export function DoaHeaderView({
         badge="Direktori Hisnul Muslim"
         badgeIcon={<BookOpen size={14} />}
         title="Kumpulan Doa & Pencarian Cepat"
-        description="Temukan doa aktivitas sehari-hari, doa saat gelisah, sakit, hujan, hingga doa bulanan Hijriah dalam satu tempat bebas iklan."
+        description="Temukan doa aktivitas sehari-hari, doa saat gelisah, sakit, hujan, hingga doa bulanan Hijriah dalam satu tempat."
       />
 
       <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap", mt: -1 }}>

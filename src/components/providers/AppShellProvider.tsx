@@ -14,7 +14,7 @@ import { BottomNav } from "@/components/layout/BottomNav";
 export function AppShellProvider({ children }: { children: ReactNode }) {
   return (
     <AppRouterCacheProvider options={{ key: "dzikrgo" }}>
-      <ThemeProvider theme={dzikrTheme} defaultMode="light">
+      <ThemeProvider theme={dzikrTheme} defaultMode="system">
         <CssBaseline />
         <Box
           sx={{
@@ -49,7 +49,7 @@ export function AppShellProvider({ children }: { children: ReactNode }) {
             }}
           >
             <Typography variant="caption" color="text.secondary">
-              DzikrGo — Dzikir &amp; Doa Harian Bebas Iklan • Rujukan Hisnul Muslim
+              DzikrGo — Dzikir &amp; Doa Harian • Rujukan Hisnul Muslim
             </Typography>
           </Box>
           <BottomNav />

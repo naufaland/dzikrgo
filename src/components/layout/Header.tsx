@@ -78,7 +78,7 @@ export function Header() {
                 DzikrGo
               </Typography>
               <Typography variant="caption" color="text.secondary" sx={{ fontSize: 11 }}>
-                Bebas Iklan
+                Doa &amp; Dzikir
               </Typography>
             </Box>
           </Box>

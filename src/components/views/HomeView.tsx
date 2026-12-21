@@ -27,7 +27,7 @@ import {
 } from "lucide-react";
 import { HijriBanner } from "@/components/hijri/HijriBanner";
 import { ActionCard, IconBadge, SectionHeader } from "@/components/ui";
-import { COLORS, RADII } from "@/theme/tokens";
+import { RADII, type BadgeTone } from "@/theme/tokens";
 import {
   CATEGORY_META,
   getCollectionHref,
@@ -38,38 +38,48 @@ interface HomeViewProps {
   collections: PrayerCollection[];
 }
 
-const ROUTINE_SHORTCUTS = [
+const ROUTINE_SHORTCUTS: {
+  slug: string;
+  label: string;
+  sub: string;
+  icon: typeof Sunrise;
+  tone: BadgeTone;
+}[] = [
   {
     slug: "dzikir-pagi",
     label: "Dzikir Pagi",
     sub: "Subuh – Terbit Matahari",
     icon: Sunrise,
+    tone: "amber",
   },
   {
     slug: "dzikir-petang",
     label: "Dzikir Petang",
     sub: "Ashar – Maghrib",
     icon: Sunset,
+    tone: "coral",
   },
   {
     slug: "setelah-sholat",
     label: "Setelah Shalat",
     sub: "Istighfar, 33x & Ayat Kursi",
     icon: Sparkles,
+    tone: "primary",
   },
   {
     slug: "sebelum-tidur",
     label: "Sebelum Tidur",
     sub: "3 Qul & Dzikir Fatimah",
     icon: MoonStar,
+    tone: "indigo",
   },
 ];
 
-const CATEGORY_ICONS = {
-  rutin: SunMedium,
-  aktivitas: BookOpen,
-  situasional: HeartHandshake,
-  ibadah_momen: CalendarDays,
+const CATEGORY_STYLE = {
+  rutin: { icon: SunMedium, tone: "primary" as BadgeTone },
+  aktivitas: { icon: BookOpen, tone: "sky" as BadgeTone },
+  situasional: { icon: HeartHandshake, tone: "coral" as BadgeTone },
+  ibadah_momen: { icon: CalendarDays, tone: "gold" as BadgeTone },
 };
 
 export function HomeView({ collections }: HomeViewProps) {
@@ -135,23 +145,24 @@ export function HomeView({ collections }: HomeViewProps) {
           component={Link}
           href="/tasbih"
           variant="outlined"
-          color="primary"
-          startIcon={<CircleDot size={18} />}
-          sx={(theme) => ({
+          color="inherit"
+          startIcon={
+            <Box component="span" sx={{ display: "inline-flex", color: "primary.main" }}>
+              <CircleDot size={18} />
+            </Box>
+          }
+          sx={{
             px: 2.5,
             py: 1.1,
             whiteSpace: "nowrap",
-            bgcolor: COLORS.light.primarySoft,
-            borderColor: COLORS.light.primaryBorder,
+            bgcolor: "background.paper",
+            borderColor: "divider",
+            color: "text.primary",
             "&:hover": {
-              bgcolor: "primary.main",
-              color: "primary.contrastText",
+              borderColor: "primary.main",
+              bgcolor: "background.paper",
             },
-            ...theme.applyStyles("dark", {
-              bgcolor: COLORS.dark.primarySoft,
-              borderColor: COLORS.dark.primaryBorder,
-            }),
-          })}
+          }}
         >
           Buka Tasbih Digital
         </Button>
@@ -167,10 +178,10 @@ export function HomeView({ collections }: HomeViewProps) {
         />
 
         <Grid container spacing={2}>
-          {ROUTINE_SHORTCUTS.map(({ slug, label, sub, icon: Icon }) => (
+          {ROUTINE_SHORTCUTS.map(({ slug, label, sub, icon: Icon, tone }) => (
             <Grid key={slug} size={{ xs: 6, md: 3 }}>
               <ActionCard href={`/rutin/${slug}`} padding={2.25}>
-                <IconBadge size="md">
+                <IconBadge size="md" tone={tone}>
                   <Icon size={20} />
                 </IconBadge>
                 <Box sx={{ mt: 2 }}>
@@ -199,7 +210,7 @@ export function HomeView({ collections }: HomeViewProps) {
             ["rutin", "aktivitas", "situasional", "ibadah_momen"] as const
           ).map((catKey, idx) => {
             const meta = CATEGORY_META[catKey];
-            const Icon = CATEGORY_ICONS[catKey];
+            const { icon: Icon, tone } = CATEGORY_STYLE[catKey];
             const items = grouped[catKey];
 
             return (
@@ -207,7 +218,7 @@ export function HomeView({ collections }: HomeViewProps) {
                 <Card sx={{ height: "100%" }}>
                   <CardContent sx={{ p: 2.75 }}>
                     <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
-                      <IconBadge size="lg">
+                      <IconBadge size="lg" tone={tone}>
                         <Icon size={20} />
                       </IconBadge>
                       <Box>

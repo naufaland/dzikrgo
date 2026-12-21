@@ -11,17 +11,17 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "DzikrGo — Dzikir, Doa Harian & Tasbih Bebas Iklan",
+    default: "DzikrGo — Dzikir, Doa Harian & Tasbih",
     template: "%s | DzikrGo",
   },
   description:
-    "Kumpulan dzikir pagi-petang, dzikir setelah shalat, doa aktivitas & situasional (Hisnul Muslim), doa bulan Rajab & momen Hijriah, serta tasbih digital bebas iklan.",
+    "Kumpulan dzikir pagi-petang, dzikir setelah shalat, doa aktivitas & situasional (Hisnul Muslim), doa bulan Rajab & momen Hijriah, serta tasbih digital.",
 };
 
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#faf8f4" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b1412" },
+    { media: "(prefers-color-scheme: dark)", color: "#111215" },
   ],
 };
 
@@ -29,7 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="id" suppressHydrationWarning>
       <body>
-        <InitColorSchemeScript attribute="class" defaultMode="light" />
+        <InitColorSchemeScript attribute="class" defaultMode="system" />
         <AppShellProvider>{children}</AppShellProvider>
       </body>
     </html>

@@ -10,7 +10,7 @@ export function TasbihHeaderView() {
       badge="Tasbih Digital"
       badgeIcon={<CircleDot size={14} />}
       title="Penghitung Dzikir Harian"
-      description="Hitungan tersimpan otomatis di browser perangkatmu tanpa iklan dan tanpa perlu login."
+      description="Hitungan tersimpan otomatis di browser perangkatmu tanpa perlu login."
     />
   );
 }

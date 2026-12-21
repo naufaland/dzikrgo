@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "DzikrGo — Dzikir, Doa & Tasbih Bebas Iklan",
+    name: "DzikrGo — Dzikir, Doa & Tasbih",
     short_name: "DzikrGo",
     description:
-      "Website kumpulan dzikir harian, doa aktivitas & situasional, doa momen bulan Hijriah (Rajab, Ramadan), dan tasbih digital bebas iklan.",
+      "Website kumpulan dzikir harian, doa aktivitas & situasional, doa momen bulan Hijriah (Rajab, Ramadan), dan tasbih digital.",
     start_url: "/",
     display: "standalone",
     background_color: "#faf8f4",
