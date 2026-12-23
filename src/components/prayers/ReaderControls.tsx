@@ -6,8 +6,8 @@ import Stack from "@mui/material/Stack";
 import ToggleButton from "@mui/material/ToggleButton";
 import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
 import Typography from "@mui/material/Typography";
-import { RotateCcw, Type } from "lucide-react";
 import { usePreferences, type ArabicFontSize } from "@/hooks/usePreferences";
+import { AppIcon } from "@/components/ui";
 import { RADII } from "@/theme/tokens";
 
 interface ReaderControlsProps {
@@ -58,7 +58,7 @@ export function ReaderControls({
       >
         <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: "center", flexWrap: "wrap" }}>
           <Stack direction="row" spacing={0.5} sx={{ alignItems: "center", color: "text.secondary" }}>
-            <Type size={15} />
+            <AppIcon name="fontSize" size={16} />
             <Typography variant="caption" sx={{ fontWeight: 700 }}>
               Huruf Arab:
             </Typography>
@@ -111,7 +111,7 @@ export function ReaderControls({
               size="small"
               variant="outlined"
               color="inherit"
-              startIcon={<RotateCcw size={14} />}
+              startIcon={<AppIcon name="reset" size={15} />}
               onClick={onResetProgress}
               sx={{
                 fontSize: "0.75rem",

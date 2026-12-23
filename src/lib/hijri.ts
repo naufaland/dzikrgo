@@ -12,6 +12,7 @@ export interface HijriMonthMeta {
   slug: string;
   isSacredMonth: boolean;
   collectionSlug: string | null;
+  ctaLabel: string | null;
   highlightNote: string;
 }
 
@@ -21,48 +22,60 @@ export const HIJRI_MONTHS: HijriMonthMeta[] = [
     name: "Muharram",
     slug: "muharram",
     isSacredMonth: true,
-    collectionSlug: "hari-raya-awal-bulan",
-    highlightNote: "Salah satu bulan haram; disunnahkan puasa Asyura & doa awal bulan.",
+    collectionSlug: null,
+    ctaLabel: null,
+    highlightNote:
+      "Salah satu dari 4 bulan haram. Disunnahkan memperbanyak puasa sunnah, terutama puasa Asyura (10 Muharram). Tidak ada bacaan doa khusus tersendiri di bulan ini.",
   },
   {
     month: 2,
     name: "Safar",
     slug: "safar",
     isSacredMonth: false,
-    collectionSlug: "hari-raya-awal-bulan",
-    highlightNote: "Perbanyak dzikir pagi-petang dan doa awal bulan Hijriah.",
+    collectionSlug: null,
+    ctaLabel: null,
+    highlightNote:
+      "Tidak ada bacaan doa khusus yang disyariatkan tersendiri di bulan Safar. Tetap istiqamah menjaga dzikir pagi-petang dan doa harian.",
   },
   {
     month: 3,
     name: "Rabiul Awal",
     slug: "rabiul-awal",
     isSacredMonth: false,
-    collectionSlug: "hari-raya-awal-bulan",
-    highlightNote: "Perbanyak shalawat kepada Nabi Muhammad shallallahu 'alaihi wa sallam.",
+    collectionSlug: null,
+    ctaLabel: null,
+    highlightNote:
+      "Tidak ada bacaan doa khusus yang dikhususkan untuk bulan ini. Perbanyak shalawat kepada Nabi ﷺ dan jaga dzikir rutin setiap hari.",
   },
   {
     month: 4,
     name: "Rabiul Akhir",
     slug: "rabiul-akhir",
     isSacredMonth: false,
-    collectionSlug: "hari-raya-awal-bulan",
-    highlightNote: "Jaga konsistensi dzikir harian dan doa aktivitas sehari-hari.",
+    collectionSlug: null,
+    ctaLabel: null,
+    highlightNote:
+      "Tidak ada bacaan doa khusus tersendiri untuk bulan Rabiul Akhir. Jaga konsistensi dzikir pagi, petang, setelah shalat, dan doa aktivitas sehari-hari.",
   },
   {
     month: 5,
     name: "Jumadil Awal",
     slug: "jumadil-awal",
     isSacredMonth: false,
-    collectionSlug: "hari-raya-awal-bulan",
-    highlightNote: "Istiqamah dengan dzikir rutin pagi, petang, dan setelah shalat.",
+    collectionSlug: null,
+    ctaLabel: null,
+    highlightNote:
+      "Tidak ada bacaan doa khusus tersendiri untuk bulan Jumadil Awal. Istiqamahkan dzikir rutin harian dan doa dalam setiap aktivitas.",
   },
   {
     month: 6,
     name: "Jumadil Akhir",
     slug: "jumadil-akhir",
     isSacredMonth: false,
-    collectionSlug: "hari-raya-awal-bulan",
-    highlightNote: "Menjelang bulan haram Rajab; persiapkan hati dengan istighfar.",
+    collectionSlug: null,
+    ctaLabel: null,
+    highlightNote:
+      "Tidak ada bacaan doa khusus tersendiri untuk bulan Jumadil Akhir. Tetap jaga dzikir rutin harian menjelang masuknya bulan haram Rajab.",
   },
   {
     month: 7,
@@ -70,15 +83,19 @@ export const HIJRI_MONTHS: HijriMonthMeta[] = [
     slug: "rajab",
     isSacredMonth: true,
     collectionSlug: "bulan-rajab",
-    highlightNote: "Bulan haram yang mulia; gerbang persiapan ruhani menuju Ramadan.",
+    ctaLabel: "Baca Doa Bulan Rajab",
+    highlightNote:
+      "Salah satu dari 4 bulan haram yang dimuliakan Allah. Dianjurkan memperbanyak istighfar, taubat, dan doa persiapan menuju Ramadan.",
   },
   {
     month: 8,
     name: "Sya'ban",
     slug: "syaban",
     isSacredMonth: false,
-    collectionSlug: "bulan-rajab",
-    highlightNote: "Bulan diangkatnya amal; perbanyak puasa sunnah, istighfar & doa menuju Ramadan.",
+    collectionSlug: null,
+    ctaLabel: null,
+    highlightNote:
+      "Bulan diangkatnya amal; Rasulullah ﷺ banyak berpuasa sunnah di bulan ini. Tidak ada bacaan doa khusus tersendiri — perbanyak istighfar dan doa umum menuju Ramadan.",
   },
   {
     month: 9,
@@ -86,7 +103,9 @@ export const HIJRI_MONTHS: HijriMonthMeta[] = [
     slug: "ramadan",
     isSacredMonth: false,
     collectionSlug: "bulan-ramadan",
-    highlightNote: "Bulan penuh keberkahan, puasa, tilawah, dan malam Lailatul Qadar.",
+    ctaLabel: "Baca Doa Ramadan",
+    highlightNote:
+      "Bulan diwajibkannya puasa dan diturunkannya Al-Qur'an. Disunnahkan membaca doa berbuka puasa serta memperbanyak doa malam Lailatul Qadar di 10 malam terakhir.",
   },
   {
     month: 10,
@@ -94,15 +113,19 @@ export const HIJRI_MONTHS: HijriMonthMeta[] = [
     slug: "syawal",
     isSacredMonth: false,
     collectionSlug: "hari-raya-awal-bulan",
-    highlightNote: "Bulan kemenangan Idul Fitri dan puasa sunnah enam hari di bulan Syawal.",
+    ctaLabel: "Lihat Takbiran Idul Fitri",
+    highlightNote:
+      "Diawali hari raya Idul Fitri dengan sunnah mengumandangkan takbir, dilanjutkan anjuran puasa sunnah enam hari di bulan Syawal.",
   },
   {
     month: 11,
     name: "Dzulqa'dah",
     slug: "dzulqadah",
     isSacredMonth: true,
-    collectionSlug: "hari-raya-awal-bulan",
-    highlightNote: "Salah satu bulan haram yang mulia; jaga lisan dan perbanyak dzikir.",
+    collectionSlug: null,
+    ctaLabel: null,
+    highlightNote:
+      "Salah satu dari 4 bulan haram yang dimuliakan Allah. Tidak ada bacaan doa khusus tersendiri — jaga lisan, jauhi maksiat, dan perbanyak dzikir rutin.",
   },
   {
     month: 12,
@@ -110,7 +133,9 @@ export const HIJRI_MONTHS: HijriMonthMeta[] = [
     slug: "dzulhijjah",
     isSacredMonth: true,
     collectionSlug: "hari-raya-awal-bulan",
-    highlightNote: "10 hari terbaik, Hari Arafah (9 Dzulhijjah), takbiran & Idul Adha.",
+    ctaLabel: "Baca Doa Arafah & Takbiran",
+    highlightNote:
+      "Bulan haram dengan 10 hari terbaik; disunnahkan memperbanyak dzikir Hari Arafah (9 Dzulhijjah) serta takbiran Idul Adha dan hari Tasyrik.",
   },
 ];
 

@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
-import { getCollectionsByCategory } from "@/lib/prayers";
+import {
+  getAllSearchablePrayers,
+  getCollectionsByCategory,
+} from "@/lib/prayers";
 import { MomenIndexView } from "@/components/views/MomenIndexView";
 
 export const metadata: Metadata = {
@@ -9,6 +12,22 @@ export const metadata: Metadata = {
 };
 
 export default async function MomenIndexPage() {
-  const collections = await getCollectionsByCategory("ibadah_momen");
-  return <MomenIndexView collections={collections} />;
+  const [collections, allPrayers] = await Promise.all([
+    getCollectionsByCategory("ibadah_momen"),
+    getAllSearchablePrayers(),
+  ]);
+
+  const prayerCountBySlug: Record<string, number> = {};
+  for (const p of allPrayers) {
+    if (p.category !== "ibadah_momen") continue;
+    prayerCountBySlug[p.collectionSlug] =
+      (prayerCountBySlug[p.collectionSlug] ?? 0) + 1;
+  }
+
+  return (
+    <MomenIndexView
+      collections={collections}
+      prayerCountBySlug={prayerCountBySlug}
+    />
+  );
 }

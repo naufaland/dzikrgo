@@ -5,89 +5,115 @@ import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
-import Card from "@mui/material/Card";
-import CardContent from "@mui/material/CardContent";
-import Chip from "@mui/material/Chip";
 import Grid from "@mui/material/Grid";
 import InputAdornment from "@mui/material/InputAdornment";
 import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
-import Typography from "@mui/material/Typography";
-import {
-  BookOpen,
-  CalendarDays,
-  CircleDot,
-  HeartHandshake,
-  MoonStar,
-  Search,
-  Sparkles,
-  SunMedium,
-  Sunrise,
-  Sunset,
-} from "lucide-react";
 import { HijriBanner } from "@/components/hijri/HijriBanner";
-import { ActionCard, IconBadge, SectionHeader } from "@/components/ui";
+import {
+  AppIcon,
+  CategoryShowcaseCard,
+  IconLauncherGrid,
+  SectionHeader,
+  type IconLauncherItem,
+} from "@/components/ui";
+import type { AppIconName } from "@/theme/icons";
 import { RADII, type BadgeTone } from "@/theme/tokens";
 import {
-  CATEGORY_META,
   getCollectionHref,
+  type PrayerCategory,
   type PrayerCollection,
 } from "@/types/prayer";
 
 interface HomeViewProps {
   collections: PrayerCollection[];
+  prayerCountByCategory: Record<PrayerCategory, number>;
 }
 
-const ROUTINE_SHORTCUTS: {
-  slug: string;
-  label: string;
-  sub: string;
-  icon: typeof Sunrise;
-  tone: BadgeTone;
-}[] = [
+const ROUTINE_SHORTCUTS: IconLauncherItem[] = [
   {
-    slug: "dzikir-pagi",
+    id: "dzikir-pagi",
+    href: "/rutin/dzikir-pagi",
     label: "Dzikir Pagi",
-    sub: "Subuh – Terbit Matahari",
-    icon: Sunrise,
+    icon: "sunrise",
     tone: "amber",
   },
   {
-    slug: "dzikir-petang",
+    id: "dzikir-petang",
+    href: "/rutin/dzikir-petang",
     label: "Dzikir Petang",
-    sub: "Ashar – Maghrib",
-    icon: Sunset,
+    icon: "sunset",
     tone: "coral",
   },
   {
-    slug: "setelah-sholat",
+    id: "setelah-sholat",
+    href: "/rutin/setelah-sholat",
     label: "Setelah Shalat",
-    sub: "Istighfar, 33x & Ayat Kursi",
-    icon: Sparkles,
+    icon: "sparkles",
     tone: "primary",
   },
   {
-    slug: "sebelum-tidur",
+    id: "sebelum-tidur",
+    href: "/rutin/sebelum-tidur",
     label: "Sebelum Tidur",
-    sub: "3 Qul & Dzikir Fatimah",
-    icon: MoonStar,
+    icon: "moonSleep",
     tone: "indigo",
+  },
+  {
+    id: "kalimat-thayyibah",
+    href: "/rutin/kalimat-thayyibah",
+    label: "Harian Pendek",
+    icon: "sun",
+    tone: "gold",
   },
 ];
 
-const CATEGORY_STYLE = {
-  rutin: { icon: SunMedium, tone: "primary" as BadgeTone },
-  aktivitas: { icon: BookOpen, tone: "sky" as BadgeTone },
-  situasional: { icon: HeartHandshake, tone: "coral" as BadgeTone },
-  ibadah_momen: { icon: CalendarDays, tone: "gold" as BadgeTone },
-};
+interface DirectoryCategoryConfig {
+  key: "aktivitas" | "situasional" | "ibadah_momen";
+  title: string;
+  description: string;
+  icon: AppIconName;
+  tone: BadgeTone;
+  href: string;
+  fullWidth?: boolean;
+}
 
-export function HomeView({ collections }: HomeViewProps) {
+const DIRECTORY_CATEGORIES: DirectoryCategoryConfig[] = [
+  {
+    key: "aktivitas",
+    title: "Aktivitas Sehari-hari",
+    description: "Doa harian dari bangun tidur, wudhu, makan, hingga perjalanan.",
+    icon: "book",
+    tone: "sky",
+    href: "/doa?category=aktivitas",
+  },
+  {
+    key: "situasional",
+    title: "Kondisi Hati & Situasional",
+    description: "Saat gelisah, sakit, turun hujan, atau memohon kebaikan keluarga.",
+    icon: "heart",
+    tone: "coral",
+    href: "/doa?category=situasional",
+  },
+  {
+    key: "ibadah_momen",
+    title: "Ibadah Khusus & Momen Hijriah",
+    description: "Doa shalat sunnah, bulan Rajab, Ramadan, Hari Arafah, dan hari raya.",
+    icon: "calendar",
+    tone: "gold",
+    href: "/momen",
+    fullWidth: true,
+  },
+];
+
+export function HomeView({
+  collections,
+  prayerCountByCategory,
+}: HomeViewProps) {
   const router = useRouter();
   const [searchText, setSearchText] = useState("");
 
   const grouped = {
-    rutin: collections.filter((c) => c.category === "rutin"),
     aktivitas: collections.filter((c) => c.category === "aktivitas"),
     situasional: collections.filter((c) => c.category === "situasional"),
     ibadah_momen: collections.filter((c) => c.category === "ibadah_momen"),
@@ -121,7 +147,7 @@ export function HomeView({ collections }: HomeViewProps) {
               input: {
                 startAdornment: (
                   <InputAdornment position="start">
-                    <Search size={18} />
+                    <AppIcon name="search" size={24} />
                   </InputAdornment>
                 ),
                 endAdornment: (
@@ -147,8 +173,11 @@ export function HomeView({ collections }: HomeViewProps) {
           variant="outlined"
           color="inherit"
           startIcon={
-            <Box component="span" sx={{ display: "inline-flex", color: "primary.main" }}>
-              <CircleDot size={18} />
+            <Box
+              component="span"
+              sx={{ display: "inline-flex", color: "primary.main" }}
+            >
+              <AppIcon name="tasbih" size={20} />
             </Box>
           }
           sx={{
@@ -168,110 +197,47 @@ export function HomeView({ collections }: HomeViewProps) {
         </Button>
       </Stack>
 
-      {/* Akses Cepat Dzikir Rutin */}
+      {/* Akses Cepat Dzikir Rutin — Grid 1x5 gaya app launcher */}
       <Stack spacing={2}>
         <SectionHeader
           title="Dzikir Rutin Harian"
-          subtitle="Dilengkapi penghitung tap otomatis yang tersimpan per hari di perangkatmu."
           actionHref="/rutin"
-          actionLabel="Lihat semua"
+          actionLabel="Detail"
         />
 
-        <Grid container spacing={2}>
-          {ROUTINE_SHORTCUTS.map(({ slug, label, sub, icon: Icon, tone }) => (
-            <Grid key={slug} size={{ xs: 6, md: 3 }}>
-              <ActionCard href={`/rutin/${slug}`} padding={2.25}>
-                <IconBadge size="md" tone={tone}>
-                  <Icon size={20} />
-                </IconBadge>
-                <Box sx={{ mt: 2 }}>
-                  <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
-                    {label}
-                  </Typography>
-                  <Typography variant="caption" color="text.secondary">
-                    {sub}
-                  </Typography>
-                </Box>
-              </ActionCard>
-            </Grid>
-          ))}
-        </Grid>
+        <IconLauncherGrid items={ROUTINE_SHORTCUTS} columns={5} />
       </Stack>
 
-      {/* 4 Kategori Utama */}
+      {/* Kumpulan Doa Berdasarkan Kebutuhan */}
       <Stack spacing={2}>
         <SectionHeader
-          title="Jelajahi 4 Kategori Utama"
-          subtitle="Disusun rapi mengacu pada kitab Hisnul Muslim dan kebutuhan ibadah harian."
+          title="Kumpulan Doa"
+          actionHref="/doa"
+          actionLabel="Semua doa"
         />
 
-        <Grid container spacing={2.5}>
-          {(
-            ["rutin", "aktivitas", "situasional", "ibadah_momen"] as const
-          ).map((catKey, idx) => {
-            const meta = CATEGORY_META[catKey];
-            const { icon: Icon, tone } = CATEGORY_STYLE[catKey];
-            const items = grouped[catKey];
-
+        <Grid container spacing={2.25}>
+          {DIRECTORY_CATEGORIES.map((cat) => {
+            const catCollections = grouped[cat.key];
+            const prayerCount = prayerCountByCategory[cat.key] ?? 0;
             return (
-              <Grid key={catKey} size={{ xs: 12, md: 6 }}>
-                <Card sx={{ height: "100%" }}>
-                  <CardContent sx={{ p: 2.75 }}>
-                    <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
-                      <IconBadge size="lg" tone={tone}>
-                        <Icon size={20} />
-                      </IconBadge>
-                      <Box>
-                        <Typography
-                          variant="caption"
-                          color="secondary"
-                          sx={{
-                            fontWeight: 700,
-                            textTransform: "uppercase",
-                            letterSpacing: 0.6,
-                          }}
-                        >
-                          Kategori {idx + 1}
-                        </Typography>
-                        <Typography variant="subtitle1" sx={{ fontWeight: 700, lineHeight: 1.25 }}>
-                          {meta.title}
-                        </Typography>
-                      </Box>
-                    </Stack>
-
-                    <Typography
-                      variant="caption"
-                      color="text.secondary"
-                      sx={{ display: "block", mt: 1.5, lineHeight: 1.65 }}
-                    >
-                      {meta.description}
-                    </Typography>
-
-                    <Stack
-                      direction="row"
-                      spacing={1}
-                      useFlexGap
-                      sx={{ mt: 2, flexWrap: "wrap" }}
-                    >
-                      {items.map((col) => {
-                        const isRajab = col.slug === "bulan-rajab";
-                        return (
-                          <Chip
-                            key={col.slug}
-                            component={Link}
-                            href={getCollectionHref(col)}
-                            label={col.title}
-                            clickable
-                            size="small"
-                            color={isRajab ? "secondary" : "default"}
-                            variant={isRajab ? "filled" : "outlined"}
-                            sx={{ textDecoration: "none" }}
-                          />
-                        );
-                      })}
-                    </Stack>
-                  </CardContent>
-                </Card>
+              <Grid
+                key={cat.key}
+                size={{ xs: 12, md: cat.fullWidth ? 12 : 6 }}
+              >
+                <CategoryShowcaseCard
+                  title={cat.title}
+                  description={cat.description}
+                  metaLabel={`${catCollections.length} topik · ${prayerCount} doa`}
+                  icon={cat.icon}
+                  tone={cat.tone}
+                  href={cat.href}
+                  items={catCollections.map((col) => ({
+                    id: col.slug,
+                    label: col.title,
+                    href: getCollectionHref(col),
+                  }))}
+                />
               </Grid>
             );
           })}

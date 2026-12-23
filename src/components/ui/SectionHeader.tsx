@@ -5,7 +5,7 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import { ArrowRight } from "lucide-react";
+import { AppIcon } from "./AppIcon";
 
 interface SectionHeaderProps {
   title: string;
@@ -42,7 +42,7 @@ export function SectionHeader({
           component={Link}
           href={actionHref}
           size="small"
-          endIcon={<ArrowRight size={14} />}
+          endIcon={<AppIcon name="arrowRight" size={15} />}
           sx={{ flexShrink: 0 }}
         >
           {actionLabel}

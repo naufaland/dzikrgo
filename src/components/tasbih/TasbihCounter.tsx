@@ -13,9 +13,8 @@ import Stack from "@mui/material/Stack";
 import ToggleButton from "@mui/material/ToggleButton";
 import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
 import Typography from "@mui/material/Typography";
-import { RotateCcw, Smartphone, Sparkles } from "lucide-react";
 import { TASBIH_PRESETS, useTasbih } from "@/hooks/useTasbih";
-import { ArabicText } from "@/components/ui";
+import { AppIcon, ArabicText } from "@/components/ui";
 import { COLORS, RADII } from "@/theme/tokens";
 
 const TARGET_OPTIONS = [
@@ -173,7 +172,7 @@ export function TasbihCounter() {
                 {target > 0 ? `Target ${target}` : "Mode Bebas"}
               </Typography>
               <Chip
-                icon={<Sparkles size={12} />}
+                icon={<AppIcon name="sparkles" size={14} />}
                 label="Ketuk di sini"
                 size="small"
                 color="primary"
@@ -247,7 +246,7 @@ export function TasbihCounter() {
                   size="small"
                   variant={vibrate ? "contained" : "outlined"}
                   color={vibrate ? "primary" : "inherit"}
-                  startIcon={<Smartphone size={14} />}
+                  startIcon={<AppIcon name="vibrate" size={16} />}
                   onClick={toggleVibrate}
                   sx={{ fontSize: "0.75rem" }}
                 >
@@ -258,7 +257,7 @@ export function TasbihCounter() {
                   size="small"
                   variant="outlined"
                   color="inherit"
-                  startIcon={<RotateCcw size={14} />}
+                  startIcon={<AppIcon name="reset" size={16} />}
                   onClick={resetCount}
                   sx={{ fontSize: "0.75rem", borderColor: "divider" }}
                 >

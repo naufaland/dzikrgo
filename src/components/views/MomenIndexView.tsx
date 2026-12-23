@@ -1,66 +1,127 @@
 "use client";
 
-import Chip from "@mui/material/Chip";
+import { useMemo } from "react";
 import Grid from "@mui/material/Grid";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import { CalendarDays } from "lucide-react";
 import type { PrayerCollection } from "@/types/prayer";
+import type { AppIconName } from "@/theme/icons";
+import type { GradientSurfaceTone } from "@/theme/tokens";
 import { HijriMonthsGrid } from "@/components/hijri/HijriMonthsGrid";
-import { ActionCard, PageHeader, SectionHeader } from "@/components/ui";
+import { FeatureCard, PageHeader, SectionHeader } from "@/components/ui";
+import { getHijriDate } from "@/lib/hijri";
+import { useHydrated } from "@/lib/storage";
 
-export function MomenIndexView({ collections }: { collections: PrayerCollection[] }) {
+interface MomenMeta {
+  icon: AppIconName;
+  tone: GradientSurfaceTone;
+  tagLabel: string;
+}
+
+const MOMEN_META: Record<string, MomenMeta> = {
+  "bulan-rajab": {
+    icon: "moonStars",
+    tone: "amber",
+    tagLabel: "Bulan ke-7 • Bulan Haram",
+  },
+  "bulan-ramadan": {
+    icon: "moon",
+    tone: "emerald",
+    tagLabel: "Bulan ke-9 • Bulan Suci",
+  },
+  "shalat-sunnah": {
+    icon: "sparkles",
+    tone: "indigo",
+    tagLabel: "Istikharah • Dhuha • Tahajud",
+  },
+  "hari-raya-awal-bulan": {
+    icon: "calendar",
+    tone: "coral",
+    tagLabel: "Idul Fitri • Arafah • Hilal",
+  },
+};
+
+const FALLBACK_META: MomenMeta = MOMEN_META["bulan-ramadan"];
+
+interface MomenIndexViewProps {
+  collections: PrayerCollection[];
+  prayerCountBySlug: Record<string, number>;
+}
+
+export function MomenIndexView({
+  collections,
+  prayerCountBySlug,
+}: MomenIndexViewProps) {
+  const hydrated = useHydrated();
+
+  const currentHijriMonth = useMemo(() => {
+    if (!hydrated) return null;
+    return getHijriDate(new Date()).month;
+  }, [hydrated]);
+
+  const totalPrayers = useMemo(
+    () =>
+      collections.reduce(
+        (sum, col) => sum + (prayerCountBySlug[col.slug] ?? 0),
+        0
+      ),
+    [collections, prayerCountBySlug]
+  );
+
   return (
-    <Stack spacing={4}>
-      <div>
+    <Stack spacing={4.5}>
+      <Stack spacing={0}>
         <PageHeader
-          badge="Kategori 4 — Ibadah Khusus & Musiman"
-          badgeIcon={<CalendarDays size={14} />}
-          title="Doa Ibadah Khusus & Momen Hijriah"
-          description="Doa khusus untuk shalat sunnah, bulan Rajab, Ramadan, Hari Arafah, hari raya, serta panduan 12 bulan Hijriah yang otomatis menyoroti bulan berjalan."
+          title="Ibadah Khusus & Momen Hijriah"
+          description="Doa pilihan untuk bulan Rajab, Ramadan, shalat sunnah, Hari Arafah, hari raya, serta panduan kalender 12 bulan Hijriah."
+          summaryLabel={`${collections.length} Koleksi • ${totalPrayers} Doa`}
+          summaryIcon="calendar"
         />
 
-        <Grid container spacing={2.5}>
+        <Grid container spacing={2.25}>
           {collections.map((col) => {
-            const isRajab = col.slug === "bulan-rajab";
+            const meta = MOMEN_META[col.slug] ?? FALLBACK_META;
+            const prayerCount = prayerCountBySlug[col.slug] ?? 0;
+            const isCurrentMonthCollection =
+              currentHijriMonth !== null &&
+              col.hijriMonth === currentHijriMonth;
+
             return (
               <Grid key={col.slug} size={{ xs: 12, sm: 6 }}>
-                <ActionCard
+                <FeatureCard
                   href={`/momen/${col.slug}`}
-                  highlight={isRajab ? "secondary" : "none"}
-                  footerLabel="Buka kumpulan doa"
-                  padding={2.75}
-                >
-                  {col.hijriMonth && (
-                    <Chip
-                      size="small"
-                      label={`Bulan Hijriah ke-${col.hijriMonth}`}
-                      color="secondary"
-                      variant="outlined"
-                      sx={{ height: 24, fontSize: "0.72rem", mb: 1 }}
-                    />
-                  )}
-                  <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
-                    {col.title}
-                  </Typography>
-                  <Typography
-                    variant="caption"
-                    color="text.secondary"
-                    sx={{ display: "block", mt: 0.75, lineHeight: 1.6 }}
-                  >
-                    {col.description}
-                  </Typography>
-                </ActionCard>
+                  tone={meta.tone}
+                  icon={meta.icon}
+                  tagLabel={meta.tagLabel}
+                  liveBadgeLabel={
+                    isCurrentMonthCollection ? "Bulan Ini" : undefined
+                  }
+                  title={col.title}
+                  description={col.description}
+                  ctaLabel="Buka Doa"
+                  footerStart={
+                    <Typography
+                      variant="caption"
+                      sx={{
+                        fontWeight: 700,
+                        fontSize: "0.76rem",
+                        color: "rgba(255, 255, 255, 0.9)",
+                      }}
+                    >
+                      {prayerCount} doa pilihan
+                    </Typography>
+                  }
+                />
               </Grid>
             );
           })}
         </Grid>
-      </div>
+      </Stack>
 
       <Stack spacing={2}>
         <SectionHeader
           title="Kalender 12 Bulan Hijriah"
-          subtitle="Bulan Hijriah yang sedang berlangsung otomatis ditandai. Kamu bisa menambah doa khusus tiap bulan kapan saja lewat Supabase."
+          subtitle="Pilih bulan untuk melihat keutamaan, status bulan haram, dan kumpulan doa yang dianjurkan."
         />
         <HijriMonthsGrid />
       </Stack>

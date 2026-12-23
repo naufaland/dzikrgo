@@ -8,9 +8,9 @@ import Chip from "@mui/material/Chip";
 import Paper from "@mui/material/Paper";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import { ArrowRight, CalendarDays, MoonStar } from "lucide-react";
 import { getHijriDate, getHijriMonthMeta } from "@/lib/hijri";
 import { useHydrated } from "@/lib/storage";
+import { AppIcon } from "@/components/ui";
 import { COLORS, RADII } from "@/theme/tokens";
 
 function formatGregorianId(date: Date): string {
@@ -39,7 +39,7 @@ export function HijriBanner() {
   }, [hydrated]);
 
   const monthMeta = getHijriMonthMeta(dateInfo?.hijri.month ?? 7);
-  const targetSlug = monthMeta.collectionSlug ?? "bulan-rajab";
+  const targetSlug = monthMeta.collectionSlug;
 
   return (
     <Paper
@@ -120,7 +120,7 @@ export function HijriBanner() {
               textTransform: "uppercase",
             }}
           >
-            <MoonStar size={14} />
+            <AppIcon name="moonStars" size={16} />
             <span>Kalender Hijriah Hari Ini</span>
           </Stack>
 
@@ -164,7 +164,7 @@ export function HijriBanner() {
                 color: "rgba(255,255,255,0.74)",
               }}
             >
-              <CalendarDays size={13} />
+              <AppIcon name="calendar" size={15} />
               <Typography variant="caption" sx={{ fontSize: "0.8rem" }}>
                 {dateInfo.gregorian}
               </Typography>
@@ -181,7 +181,7 @@ export function HijriBanner() {
             fontSize: { xs: "0.875rem", sm: "0.94rem" },
           }}
         >
-          <strong>Amalan Bulan {monthMeta.name}:</strong> {monthMeta.highlightNote}
+          <strong>Bulan {monthMeta.name}:</strong> {monthMeta.highlightNote}
         </Typography>
 
         <Stack
@@ -190,41 +190,41 @@ export function HijriBanner() {
           useFlexGap
           sx={{ pt: 0.5, flexWrap: "wrap" }}
         >
-          <Button
-            component={Link}
-            href={`/momen/${targetSlug}`}
-            variant="contained"
-            endIcon={<ArrowRight size={16} />}
-            sx={{
-              borderRadius: RADII.md,
-              px: 2.25,
-              py: 1,
-              bgcolor: "#ffffff",
-              color: COLORS.light.primaryDark,
-              fontWeight: 700,
-              "&:hover": { bgcolor: "#fef9ef" },
-            }}
-          >
-            Baca Doa Bulan {monthMeta.name}
-          </Button>
-
-          {targetSlug !== "bulan-rajab" && (
+          {targetSlug && monthMeta.ctaLabel ? (
             <Button
               component={Link}
-              href="/momen/bulan-rajab"
-              variant="outlined"
+              href={`/momen/${targetSlug}`}
+              variant="contained"
+              endIcon={<AppIcon name="arrowRight" size={17} />}
               sx={{
                 borderRadius: RADII.md,
-                borderColor: "rgba(255,255,255,0.32)",
-                color: "#ffffff",
-                bgcolor: "rgba(255,255,255,0.08)",
-                "&:hover": {
-                  borderColor: "rgba(255,255,255,0.55)",
-                  bgcolor: "rgba(255,255,255,0.16)",
-                },
+                px: 2.25,
+                py: 1,
+                bgcolor: "#ffffff",
+                color: COLORS.light.primaryDark,
+                fontWeight: 700,
+                "&:hover": { bgcolor: "#fef9ef" },
               }}
             >
-              Doa Bulan Rajab
+              {monthMeta.ctaLabel}
+            </Button>
+          ) : (
+            <Button
+              component={Link}
+              href="/rutin"
+              variant="contained"
+              endIcon={<AppIcon name="arrowRight" size={17} />}
+              sx={{
+                borderRadius: RADII.md,
+                px: 2.25,
+                py: 1,
+                bgcolor: "#ffffff",
+                color: COLORS.light.primaryDark,
+                fontWeight: 700,
+                "&:hover": { bgcolor: "#fef9ef" },
+              }}
+            >
+              Dzikir Rutin Harian
             </Button>
           )}
 

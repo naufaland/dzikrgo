@@ -87,11 +87,104 @@ export const COLORS = {
 
 export type BadgeTone = keyof typeof COLORS.tones;
 
+export const GRADIENT_SURFACES = {
+  amber: {
+    lightGradient:
+      "linear-gradient(135deg, #b85b14 0%, #d9821e 56%, #8f410d 100%)",
+    darkGradient:
+      "linear-gradient(135deg, #3f2611 0%, #2d1c0f 56%, #1f1611 100%)",
+    lightShadow: "0 14px 28px -12px rgba(184, 91, 20, 0.48)",
+    lightHoverShadow: "0 22px 38px -12px rgba(184, 91, 20, 0.58)",
+    darkShadow: "0 14px 28px -12px rgba(0, 0, 0, 0.55)",
+    darkHoverShadow: "0 22px 38px -10px rgba(217, 130, 30, 0.25)",
+    darkBorder: "rgba(245, 179, 88, 0.34)",
+    darkGlow: "rgba(245, 179, 88, 0.24)",
+    ctaColorLight: "#92400e",
+    ctaBgDark: "#f5b858",
+    ctaColorDark: "#1f1407",
+    iconColorDark: "#f5c26b",
+  },
+  coral: {
+    lightGradient:
+      "linear-gradient(135deg, #9d3538 0%, #c75a45 55%, #73273a 100%)",
+    darkGradient:
+      "linear-gradient(135deg, #3c1c23 0%, #2b171d 55%, #1e1419 100%)",
+    lightShadow: "0 14px 28px -12px rgba(157, 53, 56, 0.46)",
+    lightHoverShadow: "0 22px 38px -12px rgba(157, 53, 56, 0.56)",
+    darkShadow: "0 14px 28px -12px rgba(0, 0, 0, 0.55)",
+    darkHoverShadow: "0 22px 38px -10px rgba(227, 128, 108, 0.24)",
+    darkBorder: "rgba(235, 140, 122, 0.32)",
+    darkGlow: "rgba(235, 140, 122, 0.22)",
+    ctaColorLight: "#882930",
+    ctaBgDark: "#f09986",
+    ctaColorDark: "#241013",
+    iconColorDark: "#f2a08d",
+  },
+  emerald: {
+    lightGradient:
+      "linear-gradient(135deg, #0d5748 0%, #147864 56%, #093d33 100%)",
+    darkGradient:
+      "linear-gradient(135deg, #133129 0%, #142521 56%, #131a19 100%)",
+    lightShadow: "0 14px 28px -12px rgba(13, 87, 72, 0.48)",
+    lightHoverShadow: "0 22px 38px -12px rgba(13, 87, 72, 0.58)",
+    darkShadow: "0 14px 28px -12px rgba(0, 0, 0, 0.55)",
+    darkHoverShadow: "0 22px 38px -10px rgba(77, 182, 147, 0.24)",
+    darkBorder: "rgba(77, 182, 147, 0.34)",
+    darkGlow: "rgba(77, 182, 147, 0.22)",
+    ctaColorLight: "#0b473c",
+    ctaBgDark: "#5bc2a0",
+    ctaColorDark: "#0c1b16",
+    iconColorDark: "#6ad1af",
+  },
+  indigo: {
+    lightGradient:
+      "linear-gradient(135deg, #27377d 0%, #3d52a8 56%, #1b2559 100%)",
+    darkGradient:
+      "linear-gradient(135deg, #1c2445 0%, #181e36 56%, #141724 100%)",
+    lightShadow: "0 14px 28px -12px rgba(39, 55, 125, 0.48)",
+    lightHoverShadow: "0 22px 38px -12px rgba(39, 55, 125, 0.58)",
+    darkShadow: "0 14px 28px -12px rgba(0, 0, 0, 0.55)",
+    darkHoverShadow: "0 22px 38px -10px rgba(143, 168, 248, 0.24)",
+    darkBorder: "rgba(143, 168, 248, 0.34)",
+    darkGlow: "rgba(143, 168, 248, 0.24)",
+    ctaColorLight: "#212e6b",
+    ctaBgDark: "#99b1fa",
+    ctaColorDark: "#10162d",
+    iconColorDark: "#a6bcff",
+  },
+  teal: {
+    lightGradient:
+      "linear-gradient(125deg, #135870 0%, #1d7a96 52%, #0e3f52 100%)",
+    darkGradient:
+      "linear-gradient(125deg, #142c38 0%, #14232c 52%, #131920 100%)",
+    lightShadow: "0 14px 28px -12px rgba(19, 88, 112, 0.46)",
+    lightHoverShadow: "0 22px 38px -12px rgba(19, 88, 112, 0.56)",
+    darkShadow: "0 14px 28px -12px rgba(0, 0, 0, 0.55)",
+    darkHoverShadow: "0 22px 38px -10px rgba(110, 193, 220, 0.24)",
+    darkBorder: "rgba(110, 193, 220, 0.32)",
+    darkGlow: "rgba(110, 193, 220, 0.22)",
+    ctaColorLight: "#0f475c",
+    ctaBgDark: "#74c8e3",
+    ctaColorDark: "#0b1c24",
+    iconColorDark: "#7fd2ec",
+  },
+} as const;
+
+export type GradientSurfaceTone = keyof typeof GRADIENT_SURFACES;
+
 export const RADII = {
   sm: "8px",
   md: "10px",
   lg: "12px",
   xl: "16px",
+  xxl: "20px",
+} as const;
+
+export const CARD_SHADOW = {
+  light: "0 4px 18px -10px rgba(15, 23, 20, 0.14)",
+  lightHover: "0 12px 28px -12px rgba(15, 23, 20, 0.22)",
+  dark: "0 6px 20px -10px rgba(0, 0, 0, 0.45)",
+  darkHover: "0 14px 30px -12px rgba(0, 0, 0, 0.65)",
 } as const;
 
 export const ARABIC_TYPOGRAPHY: Record<

@@ -1,38 +1,35 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Chip from "@mui/material/Chip";
+import Box from "@mui/material/Box";
+import ButtonBase from "@mui/material/ButtonBase";
 import IconButton from "@mui/material/IconButton";
 import InputAdornment from "@mui/material/InputAdornment";
 import Paper from "@mui/material/Paper";
 import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
-import { Bookmark, Search, X } from "lucide-react";
 import type { SearchablePrayer } from "@/lib/prayers";
 import { CATEGORY_META, type PrayerCategory } from "@/types/prayer";
 import { useBookmarks } from "@/hooks/useBookmarks";
-import { EmptyState } from "@/components/ui";
-import { RADII } from "@/theme/tokens";
+import { AppIcon, EmptyState } from "@/components/ui";
+import { CARD_SHADOW, COLORS, RADII } from "@/theme/tokens";
 import { ReaderControls } from "./ReaderControls";
 import { PrayerCard } from "./PrayerCard";
+
+type FilterValue = PrayerCategory | "all" | "bookmarks";
 
 interface PrayerSearchClientProps {
   prayers: SearchablePrayer[];
   initialQuery?: string;
-  initialCategory?: PrayerCategory | "all" | "bookmarks";
+  initialCategory?: FilterValue;
 }
 
-const QUICK_TAGS = [
-  "rajab",
-  "gelisah",
-  "hujan",
-  "tidur",
-  "sakit",
-  "utang",
-  "orang tua",
-  "safar",
-  "ramadan",
+const CATEGORY_ORDER: PrayerCategory[] = [
+  "aktivitas",
+  "situasional",
+  "rutin",
+  "ibadah_momen",
 ];
 
 export function PrayerSearchClient({
@@ -41,10 +38,21 @@ export function PrayerSearchClient({
   initialCategory = "all",
 }: PrayerSearchClientProps) {
   const [query, setQuery] = useState(initialQuery);
-  const [filter, setFilter] = useState<PrayerCategory | "all" | "bookmarks">(
-    initialCategory
-  );
+  const [filter, setFilter] = useState<FilterValue>(initialCategory);
   const { bookmarks, isBookmarked, toggleBookmark } = useBookmarks();
+
+  const categoryCounts = useMemo(() => {
+    const counts: Record<PrayerCategory, number> = {
+      rutin: 0,
+      aktivitas: 0,
+      situasional: 0,
+      ibadah_momen: 0,
+    };
+    for (const p of prayers) {
+      counts[p.category] += 1;
+    }
+    return counts;
+  }, [prayers]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -78,13 +86,42 @@ export function PrayerSearchClient({
     });
   }, [prayers, query, filter, bookmarks]);
 
+  const filterOptions: {
+    value: FilterValue;
+    label: string;
+    count: number;
+    accent?: "secondary";
+  }[] = [
+    { value: "all", label: "Semua", count: prayers.length },
+    ...CATEGORY_ORDER.map((cat) => ({
+      value: cat as FilterValue,
+      label: CATEGORY_META[cat].shortTitle,
+      count: categoryCounts[cat],
+    })),
+    {
+      value: "bookmarks",
+      label: "Tersimpan",
+      count: bookmarks.length,
+      accent: "secondary",
+    },
+  ];
+
   return (
-    <Stack spacing={2.5}>
+    <Stack spacing={2.25}>
       <Paper
         variant="outlined"
-        sx={{ p: { xs: 2, sm: 2.5 }, borderRadius: RADII.xl, borderColor: "divider" }}
+        sx={(theme) => ({
+          p: { xs: 1.75, sm: 2.25 },
+          borderRadius: RADII.xxl,
+          borderColor: "divider",
+          bgcolor: "background.paper",
+          boxShadow: CARD_SHADOW.light,
+          ...theme.applyStyles("dark", {
+            boxShadow: CARD_SHADOW.dark,
+          }),
+        })}
       >
-        <Stack spacing={2}>
+        <Stack spacing={1.75}>
           <TextField
             fullWidth
             size="small"
@@ -95,7 +132,7 @@ export function PrayerSearchClient({
               input: {
                 startAdornment: (
                   <InputAdornment position="start">
-                    <Search size={18} />
+                    <AppIcon name="search" size={24} />
                   </InputAdornment>
                 ),
                 endAdornment: query ? (
@@ -105,7 +142,7 @@ export function PrayerSearchClient({
                       onClick={() => setQuery("")}
                       aria-label="Hapus pencarian"
                     >
-                      <X size={16} />
+                      <AppIcon name="close" size={17} />
                     </IconButton>
                   </InputAdornment>
                 ) : undefined,
@@ -113,61 +150,92 @@ export function PrayerSearchClient({
             }}
           />
 
-          <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap" }}>
-            <Chip
-              label={`Semua (${prayers.length})`}
-              clickable
-              color={filter === "all" ? "primary" : "default"}
-              variant={filter === "all" ? "filled" : "outlined"}
-              onClick={() => setFilter("all")}
-            />
+          {/* Satu baris filter rapi (scroll horizontal mulus di layar kecil) */}
+          <Box
+            role="tablist"
+            aria-label="Filter kategori doa"
+            sx={{
+              display: "flex",
+              gap: 1,
+              overflowX: "auto",
+              pb: 0.25,
+              scrollbarWidth: "none",
+              "&::-webkit-scrollbar": { display: "none" },
+            }}
+          >
+            {filterOptions.map((opt) => {
+              const active = filter === opt.value;
+              const isSecondary = opt.accent === "secondary";
 
-            {(Object.keys(CATEGORY_META) as PrayerCategory[]).map((cat) => {
-              const count = prayers.filter((p) => p.category === cat).length;
-              const active = filter === cat;
               return (
-                <Chip
-                  key={cat}
-                  label={`${CATEGORY_META[cat].shortTitle} (${count})`}
-                  clickable
-                  color={active ? "primary" : "default"}
-                  variant={active ? "filled" : "outlined"}
-                  onClick={() => setFilter(cat)}
-                />
+                <ButtonBase
+                  key={opt.value}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setFilter(opt.value)}
+                  sx={(theme) => ({
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 0.65,
+                    px: 1.5,
+                    py: 0.7,
+                    borderRadius: "999px",
+                    flexShrink: 0,
+                    fontSize: "0.78rem",
+                    fontWeight: active ? 700 : 600,
+                    border: "1px solid",
+                    borderColor: active
+                      ? isSecondary
+                        ? "secondary.main"
+                        : "primary.main"
+                      : "divider",
+                    bgcolor: active
+                      ? isSecondary
+                        ? "secondary.main"
+                        : "primary.main"
+                      : COLORS.light.bgArabicBox,
+                    color: active
+                      ? isSecondary
+                        ? "secondary.contrastText"
+                        : "primary.contrastText"
+                      : "text.secondary",
+                    transition:
+                      "background-color 150ms ease, border-color 150ms ease, color 150ms ease",
+                    "&:hover": {
+                      borderColor: isSecondary ? "secondary.main" : "primary.main",
+                      color: active
+                        ? isSecondary
+                          ? "secondary.contrastText"
+                          : "primary.contrastText"
+                        : "text.primary",
+                    },
+                    ...theme.applyStyles("dark", {
+                      bgcolor: active
+                        ? isSecondary
+                          ? "secondary.main"
+                          : "primary.main"
+                        : COLORS.dark.bgArabicBox,
+                    }),
+                  })}
+                >
+                  {isSecondary && <AppIcon name="bookmark" size={14} />}
+                  <span>{opt.label}</span>
+                  <Box
+                    component="span"
+                    sx={{
+                      fontSize: "0.7rem",
+                      fontWeight: 700,
+                      opacity: active ? 0.9 : 0.7,
+                      fontVariantNumeric: "tabular-nums",
+                    }}
+                  >
+                    {opt.count}
+                  </Box>
+                </ButtonBase>
               );
             })}
-
-            <Chip
-              icon={<Bookmark size={14} />}
-              label={`Tersimpan (${bookmarks.length})`}
-              clickable
-              color={filter === "bookmarks" ? "secondary" : "default"}
-              variant={filter === "bookmarks" ? "filled" : "outlined"}
-              onClick={() => setFilter("bookmarks")}
-            />
-          </Stack>
-
-          <Stack
-            direction="row"
-            spacing={0.75}
-            useFlexGap
-            sx={{ flexWrap: "wrap", alignItems: "center" }}
-          >
-            <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
-              Cepat cari:
-            </Typography>
-            {QUICK_TAGS.map((tag) => (
-              <Chip
-                key={tag}
-                size="small"
-                label={`#${tag}`}
-                clickable
-                variant="outlined"
-                onClick={() => setQuery(tag)}
-                sx={{ height: 24, fontSize: "0.72rem" }}
-              />
-            ))}
-          </Stack>
+          </Box>
         </Stack>
       </Paper>
 

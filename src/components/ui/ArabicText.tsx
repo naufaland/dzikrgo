@@ -42,12 +42,17 @@ export function ArabicText({
   return (
     <Box
       sx={(theme) => ({
-        px: { xs: 2, sm: 3 },
-        py: 2.5,
+        px: { xs: 2, sm: 2.75 },
+        py: { xs: 2, sm: 2.5 },
         borderRadius: RADII.lg,
-        bgcolor: COLORS.light.bgArabicBox,
+        bgcolor: "rgba(15, 93, 78, 0.035)",
+        border: "1px solid",
+        borderColor: "divider",
+        borderRightWidth: "3px",
+        borderRightColor: "primary.main",
         ...theme.applyStyles("dark", {
-          bgcolor: COLORS.dark.bgArabicBox,
+          bgcolor: "rgba(255, 255, 255, 0.025)",
+          borderRightColor: COLORS.dark.primary,
         }),
       })}
     >

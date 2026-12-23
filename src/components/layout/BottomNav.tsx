@@ -5,14 +5,15 @@ import { usePathname } from "next/navigation";
 import Paper from "@mui/material/Paper";
 import BottomNavigation from "@mui/material/BottomNavigation";
 import BottomNavigationAction from "@mui/material/BottomNavigationAction";
-import { Home, SunMedium, BookOpen, CalendarDays, CircleDot } from "lucide-react";
+import { AppIcon } from "@/components/ui";
+import type { AppIconName } from "@/theme/icons";
 
-const MOBILE_TABS = [
-  { href: "/", label: "Beranda", icon: Home },
-  { href: "/rutin", label: "Rutin", icon: SunMedium },
-  { href: "/doa", label: "Doa", icon: BookOpen },
-  { href: "/momen", label: "Momen", icon: CalendarDays },
-  { href: "/tasbih", label: "Tasbih", icon: CircleDot },
+const MOBILE_TABS: { href: string; label: string; icon: AppIconName }[] = [
+  { href: "/", label: "Beranda", icon: "home" },
+  { href: "/rutin", label: "Rutin", icon: "sun" },
+  { href: "/doa", label: "Doa", icon: "book" },
+  { href: "/momen", label: "Momen", icon: "calendar" },
+  { href: "/tasbih", label: "Tasbih", icon: "tasbih" },
 ];
 
 export function BottomNav() {
@@ -49,14 +50,14 @@ export function BottomNav() {
           height: 64,
         }}
       >
-        {MOBILE_TABS.map(({ href, label, icon: Icon }) => (
+        {MOBILE_TABS.map(({ href, label, icon }) => (
           <BottomNavigationAction
             key={href}
             component={Link}
             href={href}
             value={href}
             label={label}
-            icon={<Icon size={20} />}
+            icon={<AppIcon name={icon} size={22} />}
             sx={{
               minWidth: 0,
               px: 0.5,
