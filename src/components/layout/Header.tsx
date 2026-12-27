@@ -12,9 +12,8 @@ import Stack from "@mui/material/Stack";
 import Tooltip from "@mui/material/Tooltip";
 import Typography from "@mui/material/Typography";
 import { useColorScheme } from "@mui/material/styles";
-import { Moon, Sun, Sparkles } from "lucide-react";
 import { useHydrated } from "@/lib/storage";
-import { IconBadge } from "@/components/ui";
+import { AppIcon, IconBadge } from "@/components/ui";
 import { COLORS, RADII } from "@/theme/tokens";
 
 const NAV_LINKS = [
@@ -71,7 +70,7 @@ export function Header() {
             }}
           >
             <IconBadge size="md" variant="solid">
-              <Sparkles size={18} />
+              <AppIcon name="brand" size={20} />
             </IconBadge>
             <Box sx={{ lineHeight: 1 }}>
               <Typography variant="subtitle1" sx={{ fontWeight: 800, lineHeight: 1.15 }}>
@@ -137,7 +136,11 @@ export function Header() {
                 height: 38,
               }}
             >
-              {isDark ? <Sun size={18} color={COLORS.dark.secondary} /> : <Moon size={18} />}
+              {isDark ? (
+                <AppIcon name="sun" size={20} color={COLORS.dark.secondary} />
+              ) : (
+                <AppIcon name="moon" size={20} />
+              )}
             </IconButton>
           </Tooltip>
         </Toolbar>

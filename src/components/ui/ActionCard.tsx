@@ -8,8 +8,8 @@ import CardActionArea from "@mui/material/CardActionArea";
 import CardContent from "@mui/material/CardContent";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { COLORS } from "@/theme/tokens";
+import { AppIcon } from "./AppIcon";
 
 interface ActionCardProps {
   href: string;
@@ -28,7 +28,7 @@ export function ActionCard({
   highlight = "none",
   padding = 2.5,
 }: ActionCardProps) {
-  const FooterArrow = footerIcon === "up-right" ? ArrowUpRight : ArrowRight;
+  const footerIconName = footerIcon === "up-right" ? "arrowUpRight" : "arrowRight";
 
   return (
     <Card
@@ -80,7 +80,7 @@ export function ActionCard({
               <Typography variant="caption" sx={{ fontWeight: 700 }}>
                 {footerLabel}
               </Typography>
-              <FooterArrow size={14} />
+              <AppIcon name={footerIconName} size={15} />
             </Stack>
           )}
         </CardContent>

@@ -12,6 +12,7 @@ export interface HijriMonthMeta {
   slug: string;
   isSacredMonth: boolean;
   collectionSlug: string | null;
+  ctaLabel: string | null;
   highlightNote: string;
 }
 
@@ -21,48 +22,60 @@ export const HIJRI_MONTHS: HijriMonthMeta[] = [
     name: "Muharram",
     slug: "muharram",
     isSacredMonth: true,
-    collectionSlug: "hari-raya-awal-bulan",
-    highlightNote: "Salah satu bulan haram; disunnahkan puasa Asyura & doa awal bulan.",
+    collectionSlug: null,
+    ctaLabel: null,
+    highlightNote:
+      "Bulan pertama dalam kalender Hijriah sekaligus salah satu dari 4 bulan haram yang dimuliakan Allah. Dikenal dengan keutamaan memperbanyak puasa sunnah, terutama puasa Asyura (10 Muharram).",
   },
   {
     month: 2,
     name: "Safar",
     slug: "safar",
     isSacredMonth: false,
-    collectionSlug: "hari-raya-awal-bulan",
-    highlightNote: "Perbanyak dzikir pagi-petang dan doa awal bulan Hijriah.",
+    collectionSlug: null,
+    ctaLabel: null,
+    highlightNote:
+      "Bulan kedua Hijriah yang dalam Islam memiliki kedudukan baik sama seperti bulan lainnya—bukan bulan kesialan. Momentum tenang untuk menjaga tawakal dan konsistensi ibadah harian.",
   },
   {
     month: 3,
     name: "Rabiul Awal",
     slug: "rabiul-awal",
     isSacredMonth: false,
-    collectionSlug: "hari-raya-awal-bulan",
-    highlightNote: "Perbanyak shalawat kepada Nabi Muhammad shallallahu 'alaihi wa sallam.",
+    collectionSlug: null,
+    ctaLabel: null,
+    highlightNote:
+      "Bulan ketiga Hijriah yang dikenal dalam sejarah Islam sebagai bulan kelahiran sekaligus hijrahnya Nabi Muhammad ﷺ ke Madinah. Waktu yang indah untuk mengenang sirah beliau dan memperbanyak shalawat.",
   },
   {
     month: 4,
     name: "Rabiul Akhir",
     slug: "rabiul-akhir",
     isSacredMonth: false,
-    collectionSlug: "hari-raya-awal-bulan",
-    highlightNote: "Jaga konsistensi dzikir harian dan doa aktivitas sehari-hari.",
+    collectionSlug: null,
+    ctaLabel: null,
+    highlightNote:
+      "Bulan keempat Hijriah yang secara bahasa bermakna musim semi kedua. Waktu yang baik untuk menjaga ritme dzikir pagi-petang dan terus memperbaiki amal sehari-hari.",
   },
   {
     month: 5,
     name: "Jumadil Awal",
     slug: "jumadil-awal",
     isSacredMonth: false,
-    collectionSlug: "hari-raya-awal-bulan",
-    highlightNote: "Istiqamah dengan dzikir rutin pagi, petang, dan setelah shalat.",
+    collectionSlug: null,
+    ctaLabel: null,
+    highlightNote:
+      "Bulan kelima dalam penanggalan Hijriah yang menandai pertengahan awal tahun Islam. Saat yang tepat untuk memperbarui niat dan menjaga istiqamah dalam ketaatan.",
   },
   {
     month: 6,
     name: "Jumadil Akhir",
     slug: "jumadil-akhir",
     isSacredMonth: false,
-    collectionSlug: "hari-raya-awal-bulan",
-    highlightNote: "Menjelang bulan haram Rajab; persiapkan hati dengan istighfar.",
+    collectionSlug: null,
+    ctaLabel: null,
+    highlightNote:
+      "Bulan keenam yang menutup paruh pertama tahun Hijriah sekaligus menjadi jembatan menuju bulan haram Rajab. Momen tepat untuk bermuhasabah dan menata kesiapan ruhani.",
   },
   {
     month: 7,
@@ -70,15 +83,19 @@ export const HIJRI_MONTHS: HijriMonthMeta[] = [
     slug: "rajab",
     isSacredMonth: true,
     collectionSlug: "bulan-rajab",
-    highlightNote: "Bulan haram yang mulia; gerbang persiapan ruhani menuju Ramadan.",
+    ctaLabel: "Baca Doa Bulan Rajab",
+    highlightNote:
+      "Bulan ketujuh sekaligus salah satu dari 4 bulan haram yang dimuliakan Allah. Dikenal sebagai gerbang persiapan ruhani menuju Ramadan dengan memperbanyak istighfar, taubat, dan amal shalih.",
   },
   {
     month: 8,
     name: "Sya'ban",
     slug: "syaban",
     isSacredMonth: false,
-    collectionSlug: "bulan-rajab",
-    highlightNote: "Bulan diangkatnya amal; perbanyak puasa sunnah, istighfar & doa menuju Ramadan.",
+    collectionSlug: null,
+    ctaLabel: null,
+    highlightNote:
+      "Bulan kedelapan di antara Rajab dan Ramadan yang dikenal sebagai waktu diangkatnya amal kepada Allah. Rasulullah ﷺ banyak berpuasa sunnah di bulan ini sebagai persiapan menyambut Ramadan.",
   },
   {
     month: 9,
@@ -86,7 +103,9 @@ export const HIJRI_MONTHS: HijriMonthMeta[] = [
     slug: "ramadan",
     isSacredMonth: false,
     collectionSlug: "bulan-ramadan",
-    highlightNote: "Bulan penuh keberkahan, puasa, tilawah, dan malam Lailatul Qadar.",
+    ctaLabel: "Baca Doa Ramadan",
+    highlightNote:
+      "Bulan kesembilan yang paling mulia—bulan diturunkannya Al-Qur'an, diwajibkannya puasa, dan hadirnya malam Lailatul Qadar yang lebih baik dari seribu bulan.",
   },
   {
     month: 10,
@@ -94,15 +113,19 @@ export const HIJRI_MONTHS: HijriMonthMeta[] = [
     slug: "syawal",
     isSacredMonth: false,
     collectionSlug: "hari-raya-awal-bulan",
-    highlightNote: "Bulan kemenangan Idul Fitri dan puasa sunnah enam hari di bulan Syawal.",
+    ctaLabel: "Lihat Takbiran Idul Fitri",
+    highlightNote:
+      "Bulan kesepuluh yang bermakna peningkatan; diawali hari raya Idul Fitri dengan lantunan takbir kemenangan, lalu dilanjutkan anjuran puasa sunnah enam hari di bulan Syawal.",
   },
   {
     month: 11,
     name: "Dzulqa'dah",
     slug: "dzulqadah",
     isSacredMonth: true,
-    collectionSlug: "hari-raya-awal-bulan",
-    highlightNote: "Salah satu bulan haram yang mulia; jaga lisan dan perbanyak dzikir.",
+    collectionSlug: null,
+    ctaLabel: null,
+    highlightNote:
+      "Bulan kesebelas dan termasuk 4 bulan haram yang secara tradisi menjadi masa tenang persiapan ibadah haji. Momentum mulia untuk menjaga lisan, menjauhi maksiat, dan memperbanyak dzikir.",
   },
   {
     month: 12,
@@ -110,7 +133,9 @@ export const HIJRI_MONTHS: HijriMonthMeta[] = [
     slug: "dzulhijjah",
     isSacredMonth: true,
     collectionSlug: "hari-raya-awal-bulan",
-    highlightNote: "10 hari terbaik, Hari Arafah (9 Dzulhijjah), takbiran & Idul Adha.",
+    ctaLabel: "Baca Doa Arafah & Takbiran",
+    highlightNote:
+      "Bulan penutup tahun Hijriah sekaligus bulan haram tempat berlangsungnya ibadah haji. Sepuluh hari pertamanya adalah hari-hari paling utama untuk beramal, berpuncak pada Hari Arafah dan Idul Adha.",
   },
 ];
 

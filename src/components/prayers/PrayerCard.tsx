@@ -3,28 +3,17 @@
 import { useState } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
-import Card from "@mui/material/Card";
-import CardContent from "@mui/material/CardContent";
-import Chip from "@mui/material/Chip";
-import Divider from "@mui/material/Divider";
 import IconButton from "@mui/material/IconButton";
 import LinearProgress from "@mui/material/LinearProgress";
+import Paper from "@mui/material/Paper";
 import Snackbar from "@mui/material/Snackbar";
 import Stack from "@mui/material/Stack";
 import Tooltip from "@mui/material/Tooltip";
 import Typography from "@mui/material/Typography";
-import {
-  Bookmark,
-  Check,
-  CheckCircle2,
-  Copy,
-  Info,
-  RotateCcw,
-} from "lucide-react";
 import type { PrayerItem } from "@/types/prayer";
 import { usePreferences } from "@/hooks/usePreferences";
-import { ArabicText } from "@/components/ui";
-import { COLORS, RADII } from "@/theme/tokens";
+import { AppIcon, ArabicText } from "@/components/ui";
+import { CARD_SHADOW, COLORS, RADII } from "@/theme/tokens";
 
 interface PrayerCardProps {
   prayer: PrayerItem;
@@ -84,94 +73,192 @@ export function PrayerCard({
 
   return (
     <>
-      <Card
+      <Paper
+        component="article"
+        variant="outlined"
         sx={(theme) => ({
+          p: { xs: 2.25, sm: 3 },
+          borderRadius: RADII.xxl,
+          bgcolor: "background.paper",
           borderColor: isComplete ? "primary.main" : "divider",
           boxShadow: isComplete
-            ? `0 0 0 1px ${COLORS.light.primaryBorder}`
-            : "none",
+            ? `0 0 0 1px ${COLORS.light.primaryBorder}, ${CARD_SHADOW.light}`
+            : CARD_SHADOW.light,
           transition: "border-color 180ms ease, box-shadow 180ms ease",
           ...theme.applyStyles("dark", {
             boxShadow: isComplete
-              ? `0 0 0 1px ${COLORS.dark.primaryBorder}`
-              : "none",
+              ? `0 0 0 1px ${COLORS.dark.primaryBorder}, ${CARD_SHADOW.dark}`
+              : CARD_SHADOW.dark,
           }),
         })}
       >
-        <CardContent sx={{ p: { xs: 2.5, sm: 3 }, "&:last-child": { pb: { xs: 2.5, sm: 3 } } }}>
-          {/* Header Kartu */}
+        <Stack spacing={2.25}>
+          {/* Header Minimalis: Nomor/Status + Metadata Ringkas + Aksi */}
           <Stack
             direction="row"
-            spacing={2}
+            spacing={1.5}
             sx={{ justifyContent: "space-between", alignItems: "flex-start" }}
           >
-            <Stack spacing={0.75}>
-              <Stack
-                direction="row"
-                spacing={0.75}
-                useFlexGap
-                sx={{ flexWrap: "wrap", alignItems: "center" }}
-              >
-                {typeof index === "number" && (
-                  <Chip
-                    label={index + 1}
-                    size="small"
-                    color="primary"
-                    variant="outlined"
-                    sx={{ height: 24, minWidth: 28, fontWeight: 700 }}
-                  />
-                )}
-                {collectionLabel && (
-                  <Chip
-                    label={collectionLabel}
-                    size="small"
-                    sx={{ height: 24, fontSize: "0.72rem" }}
-                  />
-                )}
-                {prayer.repeatCount > 1 && (
-                  <Chip
-                    label={`Dibaca ${prayer.repeatCount}x`}
-                    size="small"
-                    color="secondary"
-                    variant="outlined"
-                    sx={{ height: 24, fontSize: "0.72rem" }}
-                  />
-                )}
-                {isComplete && (
-                  <Chip
-                    icon={<CheckCircle2 size={14} />}
-                    label="Selesai"
-                    size="small"
-                    color="primary"
-                    sx={{ height: 24, fontSize: "0.72rem" }}
-                  />
-                )}
-              </Stack>
+            <Stack
+              direction="row"
+              spacing={1.5}
+              sx={{ alignItems: "flex-start", minWidth: 0, flex: 1 }}
+            >
+              {typeof index === "number" && (
+                <Box
+                  sx={(theme) => ({
+                    width: 30,
+                    height: 30,
+                    mt: 0.25,
+                    borderRadius: "10px",
+                    flexShrink: 0,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    fontSize: "0.78rem",
+                    fontWeight: 800,
+                    fontVariantNumeric: "tabular-nums",
+                    bgcolor: isComplete
+                      ? "primary.main"
+                      : COLORS.light.primarySoft,
+                    color: isComplete
+                      ? "primary.contrastText"
+                      : "primary.main",
+                    ...theme.applyStyles("dark", {
+                      bgcolor: isComplete
+                        ? "primary.main"
+                        : COLORS.dark.primarySoft,
+                    }),
+                  })}
+                >
+                  {isComplete ? (
+                    <AppIcon name="checkCircle" size={17} />
+                  ) : (
+                    index + 1
+                  )}
+                </Box>
+              )}
 
-              <Typography variant="h6" component="h2" sx={{ fontSize: { xs: "1.02rem", sm: "1.125rem" } }}>
-                {prayer.title}
-              </Typography>
+              <Box sx={{ minWidth: 0, flex: 1 }}>
+                {(collectionLabel || prayer.repeatCount > 1 || isComplete) && (
+                  <Stack
+                    direction="row"
+                    spacing={0.75}
+                    useFlexGap
+                    sx={{
+                      mb: 0.5,
+                      flexWrap: "wrap",
+                      alignItems: "center",
+                    }}
+                  >
+                    {collectionLabel && (
+                      <Typography
+                        variant="caption"
+                        color="text.secondary"
+                        sx={{ fontWeight: 600, fontSize: "0.74rem" }}
+                      >
+                        {collectionLabel}
+                      </Typography>
+                    )}
+
+                    {collectionLabel && prayer.repeatCount > 1 && (
+                      <Typography
+                        variant="caption"
+                        color="text.secondary"
+                        sx={{ opacity: 0.5 }}
+                      >
+                        ·
+                      </Typography>
+                    )}
+
+                    {prayer.repeatCount > 1 && (
+                      <Box
+                        component="span"
+                        sx={(theme) => ({
+                          display: "inline-flex",
+                          alignItems: "center",
+                          px: 1,
+                          py: 0.15,
+                          borderRadius: "999px",
+                          fontSize: "0.7rem",
+                          fontWeight: 700,
+                          bgcolor: COLORS.light.secondarySoft,
+                          color: "secondary.main",
+                          ...theme.applyStyles("dark", {
+                            bgcolor: COLORS.dark.secondarySoft,
+                          }),
+                        })}
+                      >
+                        Dibaca {prayer.repeatCount}×
+                      </Box>
+                    )}
+
+                    {isComplete && typeof index !== "number" && (
+                      <Box
+                        component="span"
+                        sx={(theme) => ({
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: 0.4,
+                          px: 1,
+                          py: 0.15,
+                          borderRadius: "999px",
+                          fontSize: "0.7rem",
+                          fontWeight: 700,
+                          bgcolor: COLORS.light.primarySoft,
+                          color: "primary.main",
+                          ...theme.applyStyles("dark", {
+                            bgcolor: COLORS.dark.primarySoft,
+                          }),
+                        })}
+                      >
+                        <AppIcon name="checkCircle" size={13} />
+                        Selesai
+                      </Box>
+                    )}
+                  </Stack>
+                )}
+
+                <Typography
+                  variant="h6"
+                  component="h2"
+                  sx={{
+                    fontWeight: 700,
+                    fontSize: { xs: "1.02rem", sm: "1.12rem" },
+                    lineHeight: 1.35,
+                    letterSpacing: "-0.01em",
+                  }}
+                >
+                  {prayer.title}
+                </Typography>
+              </Box>
             </Stack>
 
-            <Stack direction="row" spacing={0.75} sx={{ flexShrink: 0 }}>
-              <Tooltip title="Salin doa">
+            {/* Aksi Ringan (Ghost Buttons) */}
+            <Stack direction="row" spacing={0.5} sx={{ flexShrink: 0 }}>
+              <Tooltip title={copied ? "Tersalin" : "Salin doa"}>
                 <IconButton
                   size="small"
                   onClick={handleCopy}
                   aria-label={`Salin ${prayer.title}`}
                   sx={{
-                    border: 1,
-                    borderColor: "divider",
+                    width: 34,
+                    height: 34,
                     borderRadius: RADII.md,
-                    width: 36,
-                    height: 36,
+                    color: copied ? "primary.main" : "text.secondary",
+                    "&:hover": {
+                      bgcolor: "action.hover",
+                      color: "text.primary",
+                    },
                   }}
                 >
-                  {copied ? <Check size={16} /> : <Copy size={16} />}
+                  <AppIcon name={copied ? "check" : "copy"} size={18} />
                 </IconButton>
               </Tooltip>
 
-              <Tooltip title={bookmarked ? "Hapus bookmark" : "Simpan ke bookmark"}>
+              <Tooltip
+                title={bookmarked ? "Hapus bookmark" : "Simpan ke bookmark"}
+              >
                 <IconButton
                   size="small"
                   onClick={() => onToggleBookmark(prayer.slug)}
@@ -180,92 +267,130 @@ export function PrayerCard({
                       ? `Hapus bookmark ${prayer.title}`
                       : `Bookmark ${prayer.title}`
                   }
-                  color={bookmarked ? "secondary" : "default"}
                   sx={(theme) => ({
-                    border: 1,
-                    borderColor: bookmarked ? "secondary.main" : "divider",
-                    bgcolor: bookmarked ? COLORS.light.secondarySoft : "transparent",
+                    width: 34,
+                    height: 34,
                     borderRadius: RADII.md,
-                    width: 36,
-                    height: 36,
+                    color: bookmarked ? "secondary.main" : "text.secondary",
+                    bgcolor: bookmarked
+                      ? COLORS.light.secondarySoft
+                      : "transparent",
+                    "&:hover": {
+                      bgcolor: bookmarked
+                        ? COLORS.light.secondarySoft
+                        : "action.hover",
+                      color: bookmarked ? "secondary.main" : "text.primary",
+                    },
                     ...theme.applyStyles("dark", {
-                      bgcolor: bookmarked ? COLORS.dark.secondarySoft : "transparent",
+                      bgcolor: bookmarked
+                        ? COLORS.dark.secondarySoft
+                        : "transparent",
                     }),
                   })}
                 >
-                  <Bookmark size={16} fill={bookmarked ? "currentColor" : "none"} />
+                  <AppIcon
+                    name={bookmarked ? "bookmarkFilled" : "bookmark"}
+                    size={18}
+                  />
                 </IconButton>
               </Tooltip>
             </Stack>
           </Stack>
 
-          {/* Kotak Teks Arab Reusable */}
-          <Box sx={{ mt: 2.5 }}>
-            <ArabicText text={prayer.arabic} size={prefs.arabicSize} framed />
-          </Box>
+          {/* Bacaan Arab dengan Aksen RTL Minimalis */}
+          <ArabicText text={prayer.arabic} size={prefs.arabicSize} framed />
 
-          {/* Transliterasi Latin */}
-          {prefs.showTransliteration && (
-            <Typography
-              variant="body2"
-              sx={{
-                mt: 2,
-                fontStyle: "italic",
-                color: "primary.main",
-                lineHeight: 1.7,
-              }}
-            >
-              {prayer.transliteration}
-            </Typography>
+          {/* Transliterasi & Terjemahan */}
+          {(prefs.showTransliteration || prefs.showTranslation) && (
+            <Stack spacing={1}>
+              {prefs.showTransliteration && (
+                <Typography
+                  variant="body2"
+                  sx={{
+                    fontStyle: "italic",
+                    color: "primary.main",
+                    lineHeight: 1.7,
+                  }}
+                >
+                  {prayer.transliteration}
+                </Typography>
+              )}
+
+              {prefs.showTranslation && (
+                <Typography
+                  variant="body2"
+                  sx={{
+                    color: "text.primary",
+                    opacity: 0.88,
+                    lineHeight: 1.7,
+                  }}
+                >
+                  &ldquo;{prayer.translation}&rdquo;
+                </Typography>
+              )}
+            </Stack>
           )}
 
-          {/* Terjemahan Indonesia */}
-          {prefs.showTranslation && (
-            <Typography
-              variant="body2"
-              sx={{
-                mt: 1.25,
-                color: "text.primary",
-                opacity: 0.88,
-                lineHeight: 1.7,
-              }}
-            >
-              &ldquo;{prayer.translation}&rdquo;
-            </Typography>
-          )}
-
-          {/* Dalil & Catatan */}
+          {/* Footer Informatif: Rujukan & Catatan */}
           {(prayer.reference || prayer.notes) && (
-            <>
-              <Divider sx={{ my: 2 }} />
-              <Stack spacing={0.75}>
-                {prayer.reference && (
-                  <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
-                    Rujukan: {prayer.reference}
+            <Stack
+              spacing={0.75}
+              sx={{
+                pt: 1.75,
+                borderTop: 1,
+                borderColor: "divider",
+              }}
+            >
+              {prayer.reference && (
+                <Typography
+                  variant="caption"
+                  color="text.secondary"
+                  sx={{ fontWeight: 600, fontSize: "0.75rem" }}
+                >
+                  Rujukan: {prayer.reference}
+                </Typography>
+              )}
+              {prayer.notes && (
+                <Stack
+                  direction="row"
+                  spacing={0.75}
+                  sx={{ alignItems: "flex-start" }}
+                >
+                  <Box
+                    sx={{ mt: "2px", color: "primary.main", flexShrink: 0 }}
+                  >
+                    <AppIcon name="info" size={14} />
+                  </Box>
+                  <Typography
+                    variant="caption"
+                    color="text.secondary"
+                    sx={{ lineHeight: 1.55, fontSize: "0.75rem" }}
+                  >
+                    {prayer.notes}
                   </Typography>
-                )}
-                {prayer.notes && (
-                  <Stack direction="row" spacing={0.75} sx={{ alignItems: "flex-start" }}>
-                    <Box sx={{ mt: "2px", color: "primary.main", flexShrink: 0 }}>
-                      <Info size={14} />
-                    </Box>
-                    <Typography variant="caption" color="text.secondary" sx={{ lineHeight: 1.6 }}>
-                      {prayer.notes}
-                    </Typography>
-                  </Stack>
-                )}
-              </Stack>
-            </>
+                </Stack>
+              )}
+            </Stack>
           )}
 
-          {/* Counter Interaktif */}
+          {/* Counter Bar Terintegrasi */}
           {showInteractiveCounter && onIncrement && (
-            <>
-              <Divider sx={{ my: 2 }} />
+            <Box
+              sx={(theme) => ({
+                p: 1.5,
+                borderRadius: RADII.lg,
+                bgcolor: COLORS.light.bgArabicBox,
+                border: "1px solid",
+                borderColor: "divider",
+                ...theme.applyStyles("dark", {
+                  bgcolor: COLORS.dark.bgArabicBox,
+                }),
+              })}
+            >
               <Stack
                 direction="row"
                 useFlexGap
-                spacing={2}
+                spacing={1.75}
                 sx={{
                   flexWrap: "wrap",
                   alignItems: "center",
@@ -274,29 +399,29 @@ export function PrayerCard({
               >
                 <Stack
                   direction="row"
-                  spacing={1.5}
-                  sx={{ alignItems: "center", flex: 1, minWidth: 160 }}
+                  spacing={1.25}
+                  sx={{ alignItems: "center", flex: 1, minWidth: 150 }}
                 >
                   <LinearProgress
                     variant="determinate"
                     value={progressPercent}
                     color={isComplete ? "secondary" : "primary"}
-                    sx={{ flex: 1, height: 8, borderRadius: 4 }}
+                    sx={{ flex: 1, height: 6, borderRadius: "999px" }}
                   />
                   <Typography
                     variant="caption"
                     sx={{
                       fontWeight: 700,
-                      minWidth: 52,
+                      minWidth: 46,
                       textAlign: "right",
                       fontVariantNumeric: "tabular-nums",
                     }}
                   >
-                    {currentCount} / {prayer.repeatCount}
+                    {currentCount}/{prayer.repeatCount}
                   </Typography>
                 </Stack>
 
-                <Stack direction="row" spacing={1}>
+                <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
                   {currentCount > 0 && onResetCounter && (
                     <Tooltip title="Reset hitungan">
                       <IconButton
@@ -304,33 +429,44 @@ export function PrayerCard({
                         onClick={onResetCounter}
                         aria-label={`Reset hitungan ${prayer.title}`}
                         sx={{
-                          border: 1,
-                          borderColor: "divider",
-                          borderRadius: RADII.md,
-                          width: 38,
-                          height: 38,
+                          width: 34,
+                          height: 34,
+                          borderRadius: "999px",
+                          color: "text.secondary",
+                          "&:hover": { bgcolor: "action.hover" },
                         }}
                       >
-                        <RotateCcw size={16} />
+                        <AppIcon name="reset" size={16} />
                       </IconButton>
                     </Tooltip>
                   )}
 
                   <Button
+                    size="small"
                     variant={isComplete ? "outlined" : "contained"}
                     color="primary"
                     onClick={onIncrement}
-                    startIcon={isComplete ? <CheckCircle2 size={16} /> : undefined}
-                    sx={{ minWidth: 112 }}
+                    startIcon={
+                      isComplete ? (
+                        <AppIcon name="checkCircle" size={16} />
+                      ) : undefined
+                    }
+                    sx={{
+                      borderRadius: "999px",
+                      px: 2.25,
+                      py: 0.65,
+                      minWidth: 102,
+                      fontWeight: 700,
+                    }}
                   >
                     {isComplete ? "Tercapai" : "Tap +1"}
                   </Button>
                 </Stack>
               </Stack>
-            </>
+            </Box>
           )}
-        </CardContent>
-      </Card>
+        </Stack>
+      </Paper>
 
       <Snackbar
         open={copied}

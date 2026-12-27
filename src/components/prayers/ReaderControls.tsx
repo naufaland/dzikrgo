@@ -1,14 +1,14 @@
 "use client";
 
+import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
+import ButtonBase from "@mui/material/ButtonBase";
 import Paper from "@mui/material/Paper";
 import Stack from "@mui/material/Stack";
-import ToggleButton from "@mui/material/ToggleButton";
-import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
 import Typography from "@mui/material/Typography";
-import { RotateCcw, Type } from "lucide-react";
 import { usePreferences, type ArabicFontSize } from "@/hooks/usePreferences";
-import { RADII } from "@/theme/tokens";
+import { AppIcon } from "@/components/ui";
+import { CARD_SHADOW, COLORS, RADII } from "@/theme/tokens";
 
 interface ReaderControlsProps {
   showReset?: boolean;
@@ -40,11 +40,16 @@ export function ReaderControls({
   return (
     <Paper
       variant="outlined"
-      sx={{
-        p: { xs: 1.75, sm: 2 },
-        borderRadius: RADII.lg,
+      sx={(theme) => ({
+        p: { xs: 1.5, sm: 2 },
+        borderRadius: RADII.xxl,
         borderColor: "divider",
-      }}
+        bgcolor: "background.paper",
+        boxShadow: CARD_SHADOW.light,
+        ...theme.applyStyles("dark", {
+          boxShadow: CARD_SHADOW.dark,
+        }),
+      })}
     >
       <Stack
         direction="row"
@@ -56,71 +61,184 @@ export function ReaderControls({
           justifyContent: "space-between",
         }}
       >
-        <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: "center", flexWrap: "wrap" }}>
-          <Stack direction="row" spacing={0.5} sx={{ alignItems: "center", color: "text.secondary" }}>
-            <Type size={15} />
-            <Typography variant="caption" sx={{ fontWeight: 700 }}>
-              Huruf Arab:
+        {/* Ukuran Huruf Arab */}
+        <Stack
+          direction="row"
+          spacing={1}
+          useFlexGap
+          sx={{ alignItems: "center", flexWrap: "wrap" }}
+        >
+          <Stack
+            direction="row"
+            spacing={0.5}
+            sx={{ alignItems: "center", color: "text.secondary" }}
+          >
+            <AppIcon name="fontSize" size={16} />
+            <Typography
+              variant="caption"
+              sx={{ fontWeight: 700, fontSize: "0.75rem" }}
+            >
+              Arab
             </Typography>
           </Stack>
 
-          <ToggleButtonGroup
-            size="small"
-            exclusive
-            value={prefs.arabicSize}
-            onChange={(_, val: ArabicFontSize | null) => {
-              if (val) setArabicSize(val);
-            }}
+          <Stack
+            direction="row"
+            spacing={0.65}
+            useFlexGap
+            role="radiogroup"
             aria-label="Ukuran huruf Arab"
+            sx={{ flexWrap: "wrap" }}
           >
-            {SIZE_OPTIONS.map((opt) => (
-              <ToggleButton
-                key={opt.value}
-                value={opt.value}
-                sx={{ px: 1.25, py: 0.4, fontSize: "0.75rem" }}
-              >
-                {opt.label}
-              </ToggleButton>
-            ))}
-          </ToggleButtonGroup>
+            {SIZE_OPTIONS.map((opt) => {
+              const active = prefs.arabicSize === opt.value;
+              return (
+                <ButtonBase
+                  key={opt.value}
+                  type="button"
+                  role="radio"
+                  aria-checked={active}
+                  onClick={() => setArabicSize(opt.value)}
+                  sx={(theme) => ({
+                    px: 1.35,
+                    py: 0.45,
+                    borderRadius: "999px",
+                    fontSize: "0.74rem",
+                    fontWeight: active ? 700 : 600,
+                    border: "1px solid",
+                    borderColor: active ? "primary.main" : "divider",
+                    bgcolor: active
+                      ? "primary.main"
+                      : COLORS.light.bgArabicBox,
+                    color: active ? "primary.contrastText" : "text.secondary",
+                    transition:
+                      "background-color 140ms ease, border-color 140ms ease, color 140ms ease",
+                    "&:hover": {
+                      borderColor: "primary.main",
+                      color: active ? "primary.contrastText" : "text.primary",
+                    },
+                    ...theme.applyStyles("dark", {
+                      bgcolor: active
+                        ? "primary.main"
+                        : COLORS.dark.bgArabicBox,
+                    }),
+                  })}
+                >
+                  {opt.label}
+                </ButtonBase>
+              );
+            })}
+          </Stack>
         </Stack>
 
-        <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap" }}>
-          <Button
-            size="small"
-            variant={prefs.showTransliteration ? "contained" : "outlined"}
-            color={prefs.showTransliteration ? "primary" : "inherit"}
+        {/* Toggle Latin, Arti & Reset */}
+        <Stack
+          direction="row"
+          spacing={0.75}
+          useFlexGap
+          sx={{ flexWrap: "wrap", alignItems: "center" }}
+        >
+          <ButtonBase
+            type="button"
+            aria-pressed={prefs.showTransliteration}
             onClick={toggleTransliteration}
-            sx={{ fontSize: "0.75rem", py: 0.5, px: 1.5 }}
+            sx={(theme) => ({
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 0.5,
+              px: 1.45,
+              py: 0.5,
+              borderRadius: "999px",
+              fontSize: "0.74rem",
+              fontWeight: 700,
+              border: "1px solid",
+              borderColor: prefs.showTransliteration
+                ? "primary.main"
+                : "divider",
+              bgcolor: prefs.showTransliteration
+                ? COLORS.light.primarySoft
+                : COLORS.light.bgArabicBox,
+              color: prefs.showTransliteration
+                ? "primary.main"
+                : "text.secondary",
+              transition:
+                "background-color 140ms ease, border-color 140ms ease, color 140ms ease",
+              "&:hover": {
+                borderColor: "primary.main",
+              },
+              ...theme.applyStyles("dark", {
+                bgcolor: prefs.showTransliteration
+                  ? COLORS.dark.primarySoft
+                  : COLORS.dark.bgArabicBox,
+              }),
+            })}
           >
-            Latin: {prefs.showTransliteration ? "Aktif" : "Sembunyi"}
-          </Button>
+            {prefs.showTransliteration && <AppIcon name="checkCircle" size={14} />}
+            <span>Latin</span>
+          </ButtonBase>
 
-          <Button
-            size="small"
-            variant={prefs.showTranslation ? "contained" : "outlined"}
-            color={prefs.showTranslation ? "primary" : "inherit"}
+          <ButtonBase
+            type="button"
+            aria-pressed={prefs.showTranslation}
             onClick={toggleTranslation}
-            sx={{ fontSize: "0.75rem", py: 0.5, px: 1.5 }}
+            sx={(theme) => ({
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 0.5,
+              px: 1.45,
+              py: 0.5,
+              borderRadius: "999px",
+              fontSize: "0.74rem",
+              fontWeight: 700,
+              border: "1px solid",
+              borderColor: prefs.showTranslation ? "primary.main" : "divider",
+              bgcolor: prefs.showTranslation
+                ? COLORS.light.primarySoft
+                : COLORS.light.bgArabicBox,
+              color: prefs.showTranslation ? "primary.main" : "text.secondary",
+              transition:
+                "background-color 140ms ease, border-color 140ms ease, color 140ms ease",
+              "&:hover": {
+                borderColor: "primary.main",
+              },
+              ...theme.applyStyles("dark", {
+                bgcolor: prefs.showTranslation
+                  ? COLORS.dark.primarySoft
+                  : COLORS.dark.bgArabicBox,
+              }),
+            })}
           >
-            Arti: {prefs.showTranslation ? "Aktif" : "Sembunyi"}
-          </Button>
+            {prefs.showTranslation && <AppIcon name="checkCircle" size={14} />}
+            <span>Arti</span>
+          </ButtonBase>
 
           {showReset && onResetProgress && (
             <Button
               size="small"
               variant="outlined"
               color="inherit"
-              startIcon={<RotateCcw size={14} />}
+              startIcon={<AppIcon name="reset" size={14} />}
               onClick={onResetProgress}
               sx={{
-                fontSize: "0.75rem",
-                py: 0.5,
-                px: 1.5,
+                borderRadius: "999px",
+                px: 1.45,
+                py: 0.45,
+                fontSize: "0.74rem",
                 borderColor: "divider",
+                color: "text.secondary",
+                "&:hover": {
+                  borderColor: "primary.main",
+                  color: "text.primary",
+                },
               }}
             >
-              Reset ({completedCount}/{totalCount})
+              Reset{" "}
+              <Box
+                component="span"
+                sx={{ ml: 0.4, fontVariantNumeric: "tabular-nums" }}
+              >
+                ({completedCount}/{totalCount})
+              </Box>
             </Button>
           )}
         </Stack>
