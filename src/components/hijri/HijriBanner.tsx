@@ -196,7 +196,7 @@ export function HijriBanner() {
               href={`/momen/${targetSlug}`}
               variant="contained"
               endIcon={<AppIcon name="arrowRight" size={17} />}
-              sx={{
+              sx={(theme) => ({
                 borderRadius: RADII.md,
                 px: 2.25,
                 py: 1,
@@ -204,7 +204,12 @@ export function HijriBanner() {
                 color: COLORS.light.primaryDark,
                 fontWeight: 700,
                 "&:hover": { bgcolor: "#fef9ef" },
-              }}
+                ...theme.applyStyles("dark", {
+                  bgcolor: COLORS.dark.primary,
+                  color: COLORS.dark.primaryContrast,
+                  "&:hover": { bgcolor: COLORS.dark.primaryLight },
+                }),
+              })}
             >
               {monthMeta.ctaLabel}
             </Button>
@@ -214,7 +219,7 @@ export function HijriBanner() {
               href="/rutin"
               variant="contained"
               endIcon={<AppIcon name="arrowRight" size={17} />}
-              sx={{
+              sx={(theme) => ({
                 borderRadius: RADII.md,
                 px: 2.25,
                 py: 1,
@@ -222,7 +227,12 @@ export function HijriBanner() {
                 color: COLORS.light.primaryDark,
                 fontWeight: 700,
                 "&:hover": { bgcolor: "#fef9ef" },
-              }}
+                ...theme.applyStyles("dark", {
+                  bgcolor: COLORS.dark.primary,
+                  color: COLORS.dark.primaryContrast,
+                  "&:hover": { bgcolor: COLORS.dark.primaryLight },
+                }),
+              })}
             >
               Dzikir Rutin Harian
             </Button>

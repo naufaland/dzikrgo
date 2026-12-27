@@ -9,6 +9,10 @@ import type { PrayerCollection } from "@/types/prayer";
 import type { AppIconName } from "@/theme/icons";
 import type { GradientSurfaceTone } from "@/theme/tokens";
 import { FeatureCard, PageHeader } from "@/components/ui";
+import {
+  getProgressStorageKey,
+  getTodayDateString,
+} from "@/hooks/usePrayerProgress";
 import { useHydrated, useLocalStorage } from "@/lib/storage";
 
 export interface RoutinePrayerSummary {
@@ -53,14 +57,6 @@ const ROUTINE_META: Record<string, RoutineMeta> = {
 const FALLBACK_META: RoutineMeta = ROUTINE_META["setelah-sholat"];
 const EMPTY_COUNTS: Record<string, number> = {};
 
-function getTodayDateString(): string {
-  const now = new Date();
-  const yyyy = now.getFullYear();
-  const mm = String(now.getMonth() + 1).padStart(2, "0");
-  const dd = String(now.getDate()).padStart(2, "0");
-  return `${yyyy}-${mm}-${dd}`;
-}
-
 function getRecommendedRoutineSlug(hour: number): string | null {
   if (hour >= 4 && hour < 11) return "dzikir-pagi";
   if (hour >= 15 && hour < 19) return "dzikir-petang";
@@ -84,9 +80,7 @@ function RoutineCard({
   wide = false,
 }: RoutineCardProps) {
   const meta = ROUTINE_META[collection.slug] ?? FALLBACK_META;
-  const storageKey = todayDate
-    ? `dzikrgo:progress:${collection.slug}:${todayDate}`
-    : `dzikrgo:progress:${collection.slug}:ssr`;
+  const storageKey = getProgressStorageKey(collection.slug, todayDate);
 
   const [counts] = useLocalStorage<Record<string, number>>(
     storageKey,

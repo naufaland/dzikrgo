@@ -12,6 +12,7 @@ import Typography from "@mui/material/Typography";
 import type { SearchablePrayer } from "@/lib/prayers";
 import { CATEGORY_META, type PrayerCategory } from "@/types/prayer";
 import { useBookmarks } from "@/hooks/useBookmarks";
+import { useCollectionProgress } from "@/hooks/usePrayerProgress";
 import { AppIcon, EmptyState } from "@/components/ui";
 import { CARD_SHADOW, COLORS, RADII } from "@/theme/tokens";
 import { ReaderControls } from "./ReaderControls";
@@ -31,6 +32,32 @@ const CATEGORY_ORDER: PrayerCategory[] = [
   "rutin",
   "ibadah_momen",
 ];
+
+function SearchPrayerCardWithCounter({
+  prayer,
+  bookmarked,
+  onToggleBookmark,
+}: {
+  prayer: SearchablePrayer;
+  bookmarked: boolean;
+  onToggleBookmark: (slug: string) => void;
+}) {
+  const { counts, increment, resetOne } = useCollectionProgress(
+    prayer.collectionSlug
+  );
+
+  return (
+    <PrayerCard
+      prayer={prayer}
+      collectionLabel={prayer.collectionTitle}
+      bookmarked={bookmarked}
+      onToggleBookmark={onToggleBookmark}
+      currentCount={counts[prayer.slug] ?? 0}
+      onIncrement={() => increment(prayer.slug, prayer.repeatCount)}
+      onResetCounter={() => resetOne(prayer.slug)}
+    />
+  );
+}
 
 export function PrayerSearchClient({
   prayers,
@@ -260,15 +287,24 @@ export function PrayerSearchClient({
         />
       ) : (
         <Stack spacing={2}>
-          {filtered.map((prayer) => (
-            <PrayerCard
-              key={prayer.slug}
-              prayer={prayer}
-              collectionLabel={prayer.collectionTitle}
-              bookmarked={isBookmarked(prayer.slug)}
-              onToggleBookmark={toggleBookmark}
-            />
-          ))}
+          {filtered.map((prayer) =>
+            prayer.repeatCount > 1 ? (
+              <SearchPrayerCardWithCounter
+                key={prayer.slug}
+                prayer={prayer}
+                bookmarked={isBookmarked(prayer.slug)}
+                onToggleBookmark={toggleBookmark}
+              />
+            ) : (
+              <PrayerCard
+                key={prayer.slug}
+                prayer={prayer}
+                collectionLabel={prayer.collectionTitle}
+                bookmarked={isBookmarked(prayer.slug)}
+                onToggleBookmark={toggleBookmark}
+              />
+            )
+          )}
         </Stack>
       )}
     </Stack>

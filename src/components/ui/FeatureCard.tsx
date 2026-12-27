@@ -89,19 +89,19 @@ export function FeatureCard({
         }),
       })}
     >
-      {/* Cahaya radial lembut di pojok kanan atas */}
+      {/* Aura cahaya radial menyebar halus di pojok kanan atas */}
       <Box
         aria-hidden="true"
         sx={(theme) => ({
           pointerEvents: "none",
           position: "absolute",
-          top: -64,
-          right: -48,
-          width: 220,
-          height: 220,
+          top: -110,
+          right: -70,
+          width: 320,
+          height: 320,
           borderRadius: "50%",
           background:
-            "radial-gradient(circle, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 70%)",
+            "radial-gradient(circle, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 68%)",
           ...theme.applyStyles("dark", {
             background: `radial-gradient(circle, ${surface.darkGlow} 0%, rgba(0,0,0,0) 70%)`,
           }),
@@ -141,8 +141,8 @@ export function FeatureCard({
                 backdropFilter: "blur(8px)",
                 color: "#ffffff",
                 ...theme.applyStyles("dark", {
-                  bgcolor: "rgba(255, 255, 255, 0.08)",
-                  border: `1px solid ${surface.darkBorder}`,
+                  bgcolor: "rgba(255, 255, 255, 0.15)",
+                  border: "1px solid rgba(255, 255, 255, 0.26)",
                   color: surface.iconColorDark,
                 }),
               })}
@@ -178,7 +178,7 @@ export function FeatureCard({
               {liveBadgeLabel && (
                 <Box
                   component="span"
-                  sx={{
+                  sx={(theme) => ({
                     display: "inline-flex",
                     alignItems: "center",
                     gap: 0.6,
@@ -190,7 +190,13 @@ export function FeatureCard({
                     bgcolor: "#ffffff",
                     color: surface.ctaColorLight,
                     boxShadow: "0 2px 8px rgba(0, 0, 0, 0.16)",
-                  }}
+                    ...theme.applyStyles("dark", {
+                      bgcolor: "rgba(255, 255, 255, 0.16)",
+                      border: "1px solid rgba(255, 255, 255, 0.3)",
+                      color: "#ffffff",
+                      boxShadow: "none",
+                    }),
+                  })}
                 >
                   <Box
                     component="span"

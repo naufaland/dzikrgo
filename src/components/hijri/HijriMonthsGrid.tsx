@@ -57,6 +57,9 @@ export function HijriMonthsGrid() {
           sx={(theme) => ({
             position: "relative",
             overflow: "hidden",
+            display: "flex",
+            alignItems: "center",
+            minHeight: { sm: 140 },
             borderRadius: RADII.xl,
             p: { xs: 2.25, sm: 2.75 },
             color: "#ffffff",
@@ -71,20 +74,23 @@ export function HijriMonthsGrid() {
             }),
           })}
         >
-          {/* Glow lembut di pojok kanan */}
+          {/* Aura cahaya lembut menyebar (tanpa lingkaran putih keras di dark mode) */}
           <Box
             aria-hidden="true"
-            sx={{
+            sx={(theme) => ({
               pointerEvents: "none",
               position: "absolute",
-              top: -50,
-              right: -30,
-              width: 200,
-              height: 200,
+              top: -110,
+              right: -70,
+              width: 320,
+              height: 320,
               borderRadius: "50%",
               background:
-                "radial-gradient(circle, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 70%)",
-            }}
+                "radial-gradient(circle, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 68%)",
+              ...theme.applyStyles("dark", {
+                background: `radial-gradient(circle, ${spotlightSurface.darkGlow} 0%, rgba(0,0,0,0) 70%)`,
+              }),
+            })}
           />
 
           <Stack
@@ -92,6 +98,7 @@ export function HijriMonthsGrid() {
             spacing={2}
             sx={{
               position: "relative",
+              width: "100%",
               alignItems: { xs: "stretch", sm: "center" },
               justifyContent: "space-between",
             }}
@@ -103,7 +110,7 @@ export function HijriMonthsGrid() {
             >
               {/* Emblem Nomor Bulan */}
               <Box
-                sx={{
+                sx={(theme) => ({
                   width: { xs: 50, sm: 58 },
                   height: { xs: 50, sm: 58 },
                   borderRadius: "15px",
@@ -116,7 +123,11 @@ export function HijriMonthsGrid() {
                   border: "1px solid rgba(255, 255, 255, 0.28)",
                   backdropFilter: "blur(8px)",
                   boxShadow: "0 6px 14px rgba(0, 0, 0, 0.14)",
-                }}
+                  ...theme.applyStyles("dark", {
+                    bgcolor: "rgba(255, 255, 255, 0.14)",
+                    border: "1px solid rgba(255, 255, 255, 0.26)",
+                  }),
+                })}
               >
                 <Typography
                   component="span"
@@ -169,18 +180,23 @@ export function HijriMonthsGrid() {
                   {isActiveCurrent && (
                     <Box
                       component="span"
-                      sx={{
+                      sx={(theme) => ({
                         display: "inline-flex",
                         alignItems: "center",
                         gap: 0.55,
-                        px: 1,
+                        px: 1.05,
                         py: 0.25,
                         borderRadius: "999px",
                         fontSize: "0.68rem",
                         fontWeight: 700,
                         bgcolor: "#ffffff",
                         color: COLORS.light.primaryDark,
-                      }}
+                        ...theme.applyStyles("dark", {
+                          bgcolor: "rgba(255, 255, 255, 0.16)",
+                          border: "1px solid rgba(255, 255, 255, 0.3)",
+                          color: "#ffffff",
+                        }),
+                      })}
                     >
                       <Box
                         component="span"
@@ -188,7 +204,7 @@ export function HijriMonthsGrid() {
                           width: 6,
                           height: 6,
                           borderRadius: "50%",
-                          bgcolor: COLORS.light.primary,
+                          bgcolor: "currentColor",
                         }}
                       />
                       {todayHijri ? todayHijri.formatted : "Bulan Berjalan"}
@@ -281,6 +297,7 @@ export function HijriMonthsGrid() {
           {HIJRI_MONTHS.map((m) => {
             const isSelected = m.month === activeMonth;
             const isCurrent = currentMonth !== null && m.month === currentMonth;
+            const useSacredAccent = !isCurrent && m.isSacredMonth;
 
             return (
               <ButtonBase
@@ -299,26 +316,40 @@ export function HijriMonthsGrid() {
                   minHeight: { xs: 68, sm: 74 },
                   borderRadius: "13px",
                   border: "1px solid",
-                  borderColor: isSelected ? "primary.main" : "divider",
-                  bgcolor: isSelected ? COLORS.light.primarySoft : "#ffffff",
+                  borderColor: isSelected
+                    ? useSacredAccent
+                      ? "secondary.main"
+                      : "primary.main"
+                    : "divider",
+                  bgcolor: isSelected
+                    ? useSacredAccent
+                      ? COLORS.light.secondarySoft
+                      : COLORS.light.primarySoft
+                    : "#ffffff",
                   boxShadow: isSelected
-                    ? "0 6px 16px -6px rgba(15, 93, 78, 0.3)"
+                    ? useSacredAccent
+                      ? "0 6px 16px -6px rgba(169, 124, 47, 0.28)"
+                      : "0 6px 16px -6px rgba(15, 93, 78, 0.3)"
                     : "0 1px 2px rgba(15, 23, 20, 0.04)",
                   transition:
                     "transform 150ms ease, border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease",
                   "&:hover": {
                     transform: "translateY(-2px)",
-                    borderColor: "primary.main",
+                    borderColor: useSacredAccent
+                      ? "secondary.main"
+                      : "primary.main",
                   },
                   "&:active": {
                     transform: "scale(0.98)",
                   },
                   ...theme.applyStyles("dark", {
                     bgcolor: isSelected
-                      ? COLORS.dark.primarySoft
+                      ? useSacredAccent
+                        ? COLORS.dark.secondarySoft
+                        : COLORS.dark.primarySoft
                       : COLORS.dark.bgArabicBox,
                     boxShadow: isSelected
-                      ? "0 6px 16px -6px rgba(77, 182, 147, 0.25)"
+                      ? "0 6px 16px -6px rgba(0, 0, 0, 0.5)"
                       : "0 1px 3px rgba(0, 0, 0, 0.26)",
                   }),
                 })}
@@ -338,13 +369,30 @@ export function HijriMonthsGrid() {
                       fontSize: "0.72rem",
                       fontWeight: 800,
                       fontVariantNumeric: "tabular-nums",
-                      color: isSelected ? "primary.main" : "text.secondary",
+                      color: isSelected
+                        ? useSacredAccent
+                          ? "secondary.main"
+                          : "primary.main"
+                        : "text.secondary",
                     }}
                   >
                     {padMonth(m.month)}
                   </Typography>
 
                   <Stack direction="row" spacing={0.5} sx={{ alignItems: "center" }}>
+                    {m.collectionSlug && (
+                      <Box
+                        component="span"
+                        title="Ada kumpulan doa terkait"
+                        sx={{
+                          display: "inline-flex",
+                          color: "primary.main",
+                          opacity: isSelected ? 1 : 0.78,
+                        }}
+                      >
+                        <AppIcon name="book" size={13} />
+                      </Box>
+                    )}
                     {isCurrent && (
                       <Box
                         component="span"
@@ -381,7 +429,11 @@ export function HijriMonthsGrid() {
                     fontWeight: isSelected ? 700 : 600,
                     fontSize: { xs: "0.78rem", sm: "0.86rem" },
                     lineHeight: 1.25,
-                    color: isSelected ? "primary.main" : "text.primary",
+                    color: isSelected
+                      ? useSacredAccent
+                        ? "secondary.main"
+                        : "primary.main"
+                      : "text.primary",
                     width: "100%",
                     overflow: "hidden",
                     textOverflow: "ellipsis",
@@ -440,6 +492,18 @@ export function HijriMonthsGrid() {
               />
               <Typography variant="caption" color="text.secondary">
                 Bulan Haram (4 bulan mulia)
+              </Typography>
+            </Stack>
+
+            <Stack direction="row" spacing={0.6} sx={{ alignItems: "center" }}>
+              <Box
+                component="span"
+                sx={{ display: "inline-flex", color: "primary.main" }}
+              >
+                <AppIcon name="book" size={13} />
+              </Box>
+              <Typography variant="caption" color="text.secondary">
+                Ada bacaan doa
               </Typography>
             </Stack>
           </Stack>
